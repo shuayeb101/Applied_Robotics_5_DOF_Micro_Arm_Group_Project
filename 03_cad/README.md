@@ -14,6 +14,7 @@
 ## Main design (confirmed 26 Nov 2026)
 
 - `spanner_build/`: **D6, spanner gripper v2 + swing counterweight, on the wide base. This is the design the group is building.** It has the objectives check against the brief, servo fit / hand-assembly / wiring check, key-dimension drawing, parts list, assembly order, simulation results and firmware notes. Start here.
+- **Print package:** `print_package/D6_print_files.zip` has all 11 parts to print, already in print orientation, plus `PRINT_SHEET.txt` with settings (made by `print_package/make_print_package.py`). Sent for printing 29 Nov 2026.
 - Print only from `stl/` (top level). `stl/superseded/` holds the spanner v1 files, which don't fit the real SG90: don't print them.
 
 ## Full arm designs
