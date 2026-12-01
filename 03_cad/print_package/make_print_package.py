@@ -41,8 +41,8 @@ PARTS = [
      "Bottom face down (as exported), rack teeth vertical. Fine layers for the teeth."),
     ("10", "GripperSpannerJaw_v2", NEW, ("x", 90), STD,
      "Already rotated so the jaw face is on the bed. No supports."),
-    ("11", "GripperSpannerPinion_v2", NEW, None, "PLA, 0.12 mm layers, 100 % infill",
-     "Flat. Print this first and test the press fit on an SG90 spline (bore 4.7 mm)."),
+    ("11", "GripperSpannerPinion_v3", NEW, None, "PLA, 0.12 mm layers, 100 % infill",
+     "Flat. Print this first and test it on an SG90 spline. v3 uses the supplied GripperGear's 12-point spline socket (4.2 mm root / 5.6 mm tips); the v2 round 4.7 mm bore did not fit."),
 ]
 
 

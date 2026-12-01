@@ -85,7 +85,7 @@ nominal geometry; they are not a substitute for printed trials.
 | `GripperSpannerHead_v2.stl` | 1 | plinth face (the face that sits on the servo tabs) on the bed | no supports (the plinth pockets bridge ≤ 10 mm); 3 perimeters |
 | `GripperSpannerSlider_v2.stl` | 1 | bottom face on the bed | teeth stand vertical; 100 % infill |
 | `GripperSpannerJaw_v2.stl` | 1 | **jaw face down** (rotate in the slicer) | no supports |
-| `GripperSpannerPinion_v2.stl` | 1 | flat | 100 % infill; 0.12 mm layers if you can |
+| `GripperSpannerPinion_v3.stl` (use instead of v2; same gear, spline socket from the supplied `GripperGear`, made by `make_pinion_v3.py`) | 1 | flat | 100 % infill; 0.12 mm layers if you can |
 | Original `FrontPlate` | 1 | – | unchanged |
 | SG90 tab screws (supplied with the servo) | 2 | – | through the head counterbores, servo tabs and FrontPlate into the ArmFront posts |
 | M2 × 8 screw | 1 | – | jaw to slider (self-tapping into a 1.6 mm pilot hole) |
