@@ -1,145 +1,186 @@
-# Work breakdown — who does what
+# Work breakdown — what each person builds
 
-Based on the four primary roles in the CT6056 brief (v3.0, "Group organisation and individual accountability"). Each person **owns** one workstream and **supports** named tasks in the others, because the brief marks down isolated silos and moderates individual marks when contribution evidence is unbalanced.
+Based on the four roles in the CT6056 brief (v3.0). Each person **owns** one area and **supports** the others; the brief moderates individual marks when contribution evidence is unbalanced, so everyone also keeps a dated logbook (`01_management/logbook_<name>.md`).
 
-Fill in names here and in `team_charter.md` and `README.md`.
+Every item below is a concrete thing to build or create, with where it goes. Tick them off as they are committed.
 
-| Person | Role | Owns (marks driven) | Folders owned |
-| --- | --- | --- | --- |
-| **P1** | Hardware, power and mechanical | Part B (20) | `03_cad/` (flaw log), `04_hardware/` |
-| **P2** | Embedded firmware and communication | Part C firmware half (≈11), Part D safety implementation (≈9) | `05_firmware/` |
-| **P3** | Kinematics, calibration and safety | Part D maths and validation (≈21) | `07_kinematics/`, `02_requirements/` |
-| **P4** | Host GUI, motion and gripper | Part C GUI half (≈9), Part E (20) | `06_host_gui/`, `03_cad/stl/` (gripper) |
-| **All** | Shared | Part F (10), Part A (enables everything) | `01_management/`, `08_tests/`, `09_report/`, `10_submission/` |
+**Current status (2026-12-03):** arm printed and assembled; Nano wired to the PCA9685 over I2C; servos not yet plugged into the PCA9685.
 
----
-
-## P1 — Hardware, power and mechanical integration
-
-**Gate G1 — inspect and assemble (power off)**
-- [ ] Part inventory: check the 11 STLs in `00_baseline/3d_models/` against Appendix A/B; get the 3MF from WebLearn.
-- [ ] Open parts in a slicer; record units, dimensions, warnings, orientation, supports → screenshots in `03_cad/`.
-- [ ] Choose material and print strategy and justify it (layer direction at stressed joints).
-- [ ] Dry-fit all parts and servos; log every flaw, filing, shim or reprint in `03_cad/flaw_log.csv`.
-- [ ] Set each servo to neutral before fitting horns; label joint IDs and direction.
-- [ ] Assemble foot → swing → arm links → front plate → gripper, checking free movement after each joint.
-- [ ] Cable routing with strain relief; numbered photos in `04_hardware/photos/`.
-
-**Gate G1/G2 — power and wiring**
-- [ ] Wiring/schematic diagram and pin/channel table (start from `04_hardware/README.md`).
-- [ ] Power budget for 5 × SG90 (stall current) vs. the power module; bulk capacitor; servo-power switch as the emergency disconnect.
-- [ ] Power-off checks (polarity, continuity, shorts), then logic-only power and I2C scan, then one servo.
-- [ ] `04_hardware/power_test.csv`: rail voltage/current as 1 → 5 servos move; note any brownout or Nano reset.
-
-**Gate G2 — calibration (with P3)**
-- [ ] Commission each channel alone: min/max counts, direction, offset, safe limits → `04_hardware/calibration_table.csv`.
-- [ ] Backlash/repeatability: approach a reference pose from both directions.
-- [ ] Define the HOME pose; repeat calibration after final cable routing and tightening.
-
-**Supports:** protocol-to-servo mapping (P2), every integration test, risk review, physical measurements for P3, gripper printing and fitting for P4.
-**Report sections:** Hardware implementation; hardware part of System architecture.
-
----
-
-## P2 — Embedded firmware and communication
-
-**Gate G3 — audit and protocol**
-- [ ] Copy `Arduino Code.cpp` → `05_firmware/micro_arm/micro_arm.ino`, **commit it unchanged**, compile it without servo power and record warnings.
-- [ ] Fill `05_firmware/code_audit_issue_log.md` against every audit area in Task 5 (bounds, init, parser, unused safety functions, blocking loops, acos/asin domain, etc.).
-- [ ] Write `05_firmware/protocol.md` with P4: `S`, `XY`, `SPEED`, `HOME`, `STOP`, `STATUS`, `RESET_FAULT`; units, bounds, ACK/ERR/DONE format, sequence numbers, timeout.
-- [ ] Firmware: PCA9685 init with a safe output state, calibrated per-joint mapping (from P1's table), non-blocking line parser that rejects (never clamps) bad input.
-
-**Gate G5 — safety in firmware (with P3)**
-- [ ] State machine: IDLE / VALIDATE / MOVING / STOPPED / FAULT (Figure 5 in the brief).
-- [ ] Communication watchdog: hold or stop on timeout; no stale or duplicate commands after reconnect.
-- [ ] STOP is high priority and clears the queue; RESET_FAULT never replays the failed command.
-- [ ] Port P3's IK and limit checks into the firmware (or agree that the host does them and the firmware re-checks joint limits).
-
-**Gate G6 — motion engine (with P4)**
-- [ ] Non-blocking trajectory scheduler with synchronised multi-joint moves and checked intermediate points; STOP and timeout stay responsive during motion.
-
-**Supports:** one-servo commissioning (P1), GUI tests (P4), IK integration (P3), the fault demonstrations.
-**Report sections:** Firmware and host interface (firmware part).
-
----
-
-## P3 — Kinematics, calibration and safety
-
-**Gate G0 — requirements (lead)**
-- [ ] Fill `02_requirements/requirements.csv` with measurable requirements (SYS, PWR, COM, KIN, SAFE, SPD, GRIP, TASK, plus accessibility, documentation, lifecycle).
-- [ ] System boundary statement and block architecture diagram (power, signal, data and safety boundaries; units; angle conventions; coordinate frames).
-
-**Gate G4 — model and simulation**
-- [ ] Frame diagram: origin, axes, zero angles, relative/absolute convention.
-- [ ] Measure L1 and L2 axis to axis with P1; record method and uncertainty.
-- [ ] Python script in `07_kinematics/`: FK, IK with **both** elbow branches, FK residual per solution, joint-limit filter using P1's calibration, explicit branch-selection policy.
-- [ ] Explain how base yaw, swing, wrist linkage and gripper are represented or constrained.
-- [ ] Test 5 reachable, 2 unreachable and 1 near-boundary target → `07_kinematics/kin_tests.csv`; set the acceptance threshold **before** looking at results.
-
-**Gate G5 — workspace safety and physical validation**
-- [ ] Workspace definition: inner/outer reach, floor/base exclusion, no-go zones; diagram.
-- [ ] Measure the physical endpoint against prediction; discuss backlash, link flex, horn alignment and singularities.
-- [ ] Run and time the six mandatory fault demos with P2 (out-of-range joint, unreachable target, no-go zone, disconnect, STOP during motion, safe reset) → `08_tests/logs/`.
-
-**Supports:** physical measurements (P1), firmware safety implementation (P2), speed/path tests (P4), report derivations.
-**Report sections:** Introduction and requirements; Kinematics and safety.
-
----
-
-## P4 — Host interface, motion and gripper
-
-**Gate G3 — GUI**
-- [ ] Copy `Micro Arm GUI.py` → `06_host_gui/micro_arm_gui.py`, **commit it unchanged**, then extend it.
-- [ ] Port/baud selection; connect/disconnect/reconnect with feedback; graceful errors when the port is missing, busy or unplugged.
-- [ ] Named sliders for the five joints using calibrated limits; send on release or rate-limit.
-- [ ] HOME and STOP with text labels and keyboard shortcuts (not colour only); display ACK/ERR, state and latest position.
-- [ ] Host-side input validation; timestamped log file.
-- [ ] Run the communication tests with P2 → `08_tests/communication_tests.csv`.
-
-**Gate G6 — speed**
-- [ ] Define at least 3 speed settings in real units (deg/s or move duration).
-- [ ] Compare abrupt moves vs. baseline step-and-delay vs. the improved profile over ≥3 trajectories: duration, update interval, overshoot/vibration, final error → `08_tests/speed_trials.csv`.
-- [ ] Pick one weakness, improve it, repeat the same test (SPD-04).
-
-**Gate G6 — gripper (P1 prints and fits)**
-- [ ] Choose ≥2 safe test objects; write gripper requirements.
-- [ ] Evaluate the original gear/rack gripper (backlash, friction, contact, alignment).
-- [ ] Two concepts + decision matrix → dimensioned CAD change → modified STL in `03_cad/stl/`.
-- [ ] 5 trials per object for original **and** improved → `08_tests/gripper_trials.csv`; trade-off evaluation (mass, print time, material, maintenance).
-
-**Supports:** protocol design (P2), physical safety, integrated pick-and-place, presentation lead.
-**Report sections:** Firmware and host interface (GUI part); Speed and gripper.
-
----
-
-## Shared work (everyone)
-
-| Task | Lead | Everyone does |
+| Person | Role | Main marks |
 | --- | --- | --- |
-| Team charter, Gantt around G0–G7, contribution matrix | P1 | Review and sign off |
-| Risk register (`risk_register.csv`) | P3 | Each adds risks for their own area and owns the mitigation |
-| Integration sessions (one per gate, at least weekly) | rotating | Attend; record it in the logbook |
-| Integrated tests INT-01..10, pick-and-place ≥5 trials (`08_tests/integrated_tests.csv`) | P4 | All attend; each runs at least two tests |
-| Requirements verification matrix | P3 | Each fills the rows for their own area |
-| Responsible engineering section (H&S, IP/licensing, accessibility, EDI, sustainability, cost) | P1 | One paragraph each from their area |
-| Abstract, conclusion, final edit, release tag `v1.0-rc1` and `10_submission/` | P2 | Review |
-| Demo video (3–5 min) and presentation | P4 | Everyone presents their part and can explain the whole architecture |
-| **Individual dated logbook** (`logbook_<name>.md`) | — | **Everyone, every working session** |
+| **P1** | Hardware, power and mechanical | Part B (20) |
+| **P2** | Firmware and communication | Part C firmware + Part D safety code |
+| **P3** | Kinematics, requirements and safety validation | Part D maths and tests |
+| **P4** | GUI, speed and gripper | Part C GUI + Part E (20) |
 
-## Order of work (dependencies)
+---
+
+## Fixed decisions (agree once, then don't change without sign-off)
+
+| Item | Decision |
+| --- | --- |
+| Servo channels | PCA9685 ch 0 Base, 1 Swing, 2 Arm One, 3 Arm Two, 4 Gripper (same as the starter code) |
+| Servo power | 5 V, ≥ 3 A adapter → switch → PCA9685 **V+** screw terminal. Nano on laptop USB. Shared GND |
+| Baud rate | 115200 |
+| Angle units | Degrees, physical joint angle after calibration |
+| Calibration source | `04_hardware/calibration_table.csv` (P1) is the only source of servo limits |
+
+---
+
+## P1 — Hardware, power and mechanical
+
+### 1. Power setup
+- [ ] Get a **5 V DC adapter rated 3 A or more** (barrel-jack or USB-C-to-terminal). Do not use 6 V+ adapters on SG90s, and never 9 V/12 V on V+.
+- [ ] Wire it: adapter + → **on/off switch** → PCA9685 **V+** terminal; adapter − → PCA9685 **GND** terminal.
+- [ ] Add a 470–1000 µF electrolytic capacitor across V+/GND at the PCA9685 (mind polarity) if the board doesn't have one.
+- [ ] Keep the Nano powered from the laptop USB; Nano 5V → PCA9685 VCC, GND → GND, A4 → SDA, A5 → SCL.
+- [ ] Before plugging in: multimeter check of polarity and no short between V+ and GND.
+
+### 2. Wiring documentation (`04_hardware/`)
+- [ ] `wiring_diagram.png` — labelled block/wiring diagram of the above (draw.io or Fritzing is fine).
+- [ ] Pin/channel table (already started in `04_hardware/README.md`): confirm and add wire colours.
+- [ ] Power budget table in `04_hardware/README.md`: adapter rating vs. 5 × SG90 (≈ 0.15 A moving, ≈ 0.7 A stall each).
+
+### 3. Plug the servos in
+- [ ] Plug the five servos into channels 0–4 in the order above (brown = GND, red = V+, orange = signal).
+- [ ] Label each servo lead with its channel number.
+- [ ] **Do not run the starter code on the arm** — it has an index bug in `setup()` and its 0–180° mapping may drive joints into hard stops. Use a one-servo test sketch (below) until P2's firmware is ready.
+
+### 4. Commissioning and calibration (with P3)
+- [ ] `05_firmware/calibration_sketch/calibration_sketch.ino` — small sketch that only moves one chosen channel when told, and lets you step the pulse count up/down from the Serial Monitor (P2 can review it).
+- [ ] I2C scan with servo power off: PCA9685 found at 0x40 → screenshot.
+- [ ] One servo at a time: find the safe min/max pulse counts (stop before it buzzes or hits a stop), the neutral count, direction, and the matching physical angle → fill `04_hardware/calibration_table.csv`.
+- [ ] Check the horn positions: if a joint's range is lopsided because a horn was fitted off-centre, refit it and note it in the flaw log.
+- [ ] Backlash: approach one angle from both sides for each joint, measure the difference.
+- [ ] Define the **HOME pose** (counts for all five joints) and check it's reachable without collision.
+- [ ] Re-check the calibration after tidying the cables (the brief requires this).
+
+### 5. Power test (`04_hardware/power_test.csv`)
+- [ ] Measure the V+ rail with a multimeter: idle, 1 servo moving, 3 moving, all 5 moving, and one joint gently held (stall).
+- [ ] Note any jitter, Nano reset, heat. If something goes wrong, that's your diagnosed fault: fix it and repeat the test.
+- [ ] Demonstrate the switch cutting servo power while the arm moves (short video in `04_hardware/photos/`).
+
+### 6. Build evidence (`03_cad/`, `04_hardware/photos/`)
+- [ ] Part inventory table: the 11 STLs, quantity, print settings and material you used.
+- [ ] Slicer screenshots of the parts (units, orientation, supports) and a short justification of the print strategy.
+- [ ] `03_cad/flaw_log.csv`: every fit problem, filing, reprint or shim from the build (from memory and by inspecting the arm now).
+- [ ] Numbered photos: any you took during the build, plus close-ups now of each joint, horn, cable route and the wiring. The brief asks for "each major stage"; if you don't have stage photos, say so honestly and photograph each joint instead.
+- [ ] Cable routing: tie and strain-relieve the leads so the base and arm can move through their full range without pulling.
+
+### 7. Hardware evaluation (for the report)
+- [ ] Limitations: SG90 torque, plastic gear backlash, print tolerances, cable strain, power headroom.
+
+### Support duties
+- Measure L1, L2 axis to axis with P3.
+- Print and fit P4's improved gripper parts.
+- Attend all integration tests; run INT-10 (power/mechanical observation).
+- Lead the charter, Gantt and contribution matrix; write the Hardware implementation and Responsible engineering (H&S, sustainability, cost) sections of the report.
+
+---
+
+## P2 — Firmware and communication
+
+### 1. Baseline audit (`05_firmware/`)
+- [ ] Copy `00_baseline/sample_code/Arduino Code.cpp` → `05_firmware/micro_arm/micro_arm.ino`; **commit it unchanged**.
+- [ ] Compile it (Arduino IDE, Adafruit PWM Servo Driver library) with servo power off; save warnings/errors.
+- [ ] `code_audit_issue_log.md`: one row per issue with the brief's audit areas. Known issues to start with: `servoPins[0 - 4]` index bug; generic 0–180 → 150–600 mapping; `constrain()` silently clamps instead of rejecting; blocking `while`/`delay()` moves (STOP can't interrupt); `acos` with no domain guard; only one IK branch; `isSafePosition()` never called; no timeout; no ACK/status; `toInt()` accepts garbage as 0.
+
+### 2. Protocol (`05_firmware/protocol.md`, agreed with P4)
+- [ ] Commands `S`, `XY`, `SPEED`, `HOME`, `STOP`, `STATUS`, `RESET_FAULT` with units, bounds, reply format (`ACK`, `ERR <code> <field>`, `DONE`), sequence numbers and the timeout value.
+
+### 3. Firmware (`05_firmware/micro_arm/`)
+- [ ] Safe start-up: no pulses until HOME is requested; then HOME slowly, one joint at a time.
+- [ ] Calibrated mapping per joint from `calibration_table.csv` (pulse ↔ degrees, direction, offset, limits).
+- [ ] Non-blocking line parser: rejects unknown commands, missing fields, non-numbers, out-of-range values — **no motion** on any error.
+- [ ] State machine: IDLE → VALIDATE → MOVING → IDLE, plus STOPPED and FAULT (Figure 5 in the brief).
+- [ ] Communication watchdog: no message for N ms during motion → hold and report fault.
+- [ ] STOP clears the queue; RESET_FAULT doesn't replay the failed command.
+- [ ] `STATUS` reply: state, joint positions, speed, last error.
+- [ ] Integrate P3's IK and workspace checks for `XY` (both branches, limit filter, branch policy).
+- [ ] Non-blocking trajectory engine (with P4): all joints start and finish together; intermediate points checked; STOP stays responsive.
+- [ ] `05_firmware/README.md`: dependencies, how to build/upload, version.
+
+### Support duties
+- Review P1's calibration sketch; help with one-servo commissioning.
+- Run the communication tests with P4 and the fault demos with P3.
+- Write the Firmware part of the report; own the release tag `v1.0-rc1` and `10_submission/`.
+
+---
+
+## P3 — Kinematics, requirements and safety validation
+
+### 1. Requirements and architecture (`02_requirements/`) — first week
+- [ ] `requirements.csv`: measurable requirements with IDs (SYS, PWR, COM, KIN, SAFE, SPD, GRIP, TASK, accessibility, documentation). E.g. "SAFE-02: on loss of serial for > 500 ms during motion, arm holds within 100 ms".
+- [ ] System boundary statement (controller, driver, servos, supply, host, task objects, workspace).
+- [ ] `architecture.png`: block diagram with power, signal, data and safety boundaries.
+- [ ] `01_management/risk_register.csv`: initial risks (lead; others add theirs).
+
+### 2. Kinematic model (`07_kinematics/`)
+- [ ] `frames.png`: frame diagram — origin, axes, zero angles, positive directions, which joints are in the planar model.
+- [ ] Measure L1, L2 (axis to axis) with P1; record method and uncertainty.
+- [ ] `kinematics.py`: FK; IK returning **both** elbow branches; FK residual check; joint-limit filter using `calibration_table.csv`; branch-selection policy; workspace and no-go-zone check.
+- [ ] `kin_tests.csv`: 5 reachable, 2 unreachable, 1 near-boundary target; set the residual threshold before running.
+- [ ] `workspace.png`: reachable area plot with no-go zones (floor, base, behind the arm).
+- [ ] Short write-up of how base yaw, swing, wrist and gripper are handled.
+
+### 3. Physical validation and safety tests (`08_tests/`)
+- [ ] Send the same targets to the real arm; measure where the gripper actually goes (ruler/grid paper); fill the physical-error column.
+- [ ] Run and time the 6 mandatory fault demos with P2: out-of-range joint, unreachable XY, no-go zone, disconnect during motion, STOP during motion, safe reset → logs in `08_tests/logs/`, videos.
+
+### Support duties
+- Help P1 with calibration measurements; help P2 port IK to the Arduino; help P4 with path checks during speed tests.
+- Own the requirements verification matrix; write the Introduction/requirements and Kinematics and safety sections.
+
+---
+
+## P4 — GUI, speed and gripper
+
+### 1. GUI (`06_host_gui/`)
+- [ ] Copy `Micro Arm GUI.py` → `06_host_gui/micro_arm_gui.py`; **commit it unchanged**.
+- [ ] Port + baud dropdowns, Connect/Disconnect buttons, clear connection status; handle missing/busy/unplugged port without crashing.
+- [ ] Five named sliders (Base, Swing, Arm One, Arm Two, Gripper) using limits from `calibration_table.csv`; send on release.
+- [ ] HOME and STOP buttons with text labels and keyboard shortcuts (e.g. Space = STOP, H = HOME).
+- [ ] X/Y entry box for Cartesian moves; speed selector.
+- [ ] Reply panel showing ACK/ERR/state/positions; timestamped log file saved for every session.
+- [ ] `06_host_gui/README.md`: install and run instructions.
+- [ ] Run the 7 communication tests with P2 → `08_tests/communication_tests.csv`.
+
+### 2. Speed (`08_tests/speed_trials.csv`)
+- [ ] Define 3 speed settings in real units (e.g. 30, 60, 120 deg/s).
+- [ ] Time the same 3 moves with abrupt jump vs. starter-code stepping vs. new profile (phone slow-motion video works); record duration, overshoot, final error.
+- [ ] Find one weakness, improve it (with P2), repeat the test (SPD-04).
+
+### 3. Gripper (`03_cad/`, P1 prints)
+- [ ] Pick 2 safe test objects (e.g. foam cube, plastic bottle cap); write gripper requirements (opening range, success rate, no slip).
+- [ ] Evaluate the original gripper: 5 trials per object → `08_tests/gripper_trials.csv`; note backlash, friction, contact problems.
+- [ ] Sketch 2 improvement concepts + decision matrix.
+- [ ] Dimensioned CAD change → `03_cad/stl/<Part>_v2.stl` + source file + slicer screenshot.
+- [ ] Repeat 5 trials per object with the improved gripper; trade-off write-up (mass, print time, material, maintenance).
+
+### Support duties
+- Agree the protocol with P2; lead the integrated pick-and-place tests (INT-09, at least 5 trials).
+- Write the GUI and Speed/gripper sections; lead the demo video and presentation.
+
+---
+
+## Everyone
+
+- [ ] Dated logbook every session (`01_management/logbook_<name>.md`).
+- [ ] Attend each integration session; update `contribution_matrix.csv` with your files, tests and faults found.
+- [ ] Add your risks to the risk register and your rows to the verification matrix.
+- [ ] Run at least two of INT-01..10 (`08_tests/integrated_tests.csv`).
+- [ ] Be able to explain the whole system (power → Nano → PCA9685 → servos; protocol; IK; safety states) for the questioning.
+
+## Order of work
 
 ```
-G0  all: charter, requirements, risks, Gantt
-G1  P1 assembles ──────────┐   P2 audits code (no power)   P3 derives FK/IK on paper   P4 copies GUI, port selection
-G2  P1 + P3 calibrate ─────┼─► calibration table feeds P2 (mapping), P3 (limits), P4 (slider limits)
-G3  P2 firmware + P4 GUI + agreed protocol → communication tests
-G4  P3 simulation validated (can run in parallel with G2/G3)
-G5  P2 + P3 safety state machine, physical XY moves, fault demos
-G6  P4 + P2 speed profiles;  P4 + P1 gripper redesign and trials
-G7  all: integrated tests, report, tag, demo
+Now   P1: power + plug servos in + calibration sketch    P2: audit + protocol    P3: requirements + FK/IK in Python    P4: GUI skeleton
+  ↓   P1 + P3: calibration table  ──► feeds P2 mapping, P3 limits, P4 slider ranges
+  ↓   P2 firmware + P4 GUI → communication tests (G3)
+  ↓   P3 IK into firmware → physical XY moves + fault demos (G5)
+  ↓   P4 + P2 speed profiles;  P4 + P1 gripper redesign and trials (G6)
+End   all: integrated tests, report, tag v1.0-rc1, demo (G7)
 ```
-
-The calibration table (G2) and the protocol (G3) are the two main hand-overs. Changes to either need sign-off from the affected owner (see `team_charter.md`).
 
 ## If the group has three people
 
