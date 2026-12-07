@@ -54,6 +54,7 @@ ax.text(80, 98, "5-DOF Micro Arm — wiring diagram", ha="center",
         fontsize=17, weight="bold")
 ax.text(80, 95, "Arduino Nano + PCA9685 16-channel servo driver, separate 5 V servo supply, shared ground",
         ha="center", fontsize=10.5, color=GREY)
+ax.text(80, 92.3, "Picture version: wiring_pictorial.png", ha="center", fontsize=9, color=GREY)
 
 # ---- Laptop --------------------------------------------------------------
 box(3, 78, 24, 11, "Laptop", "#e8e8e8", "Python GUI · 115200 baud")
@@ -89,7 +90,7 @@ ax.text(75, 65.5, "servo power terminal", ha="center", fontsize=8,
         style="italic")
 
 # ---- Power adapter + switch ----------------------------------------------
-box(122, 76, 30, 16, "5 V power adapter", "#fce5cd", "≥ 3 A, DC barrel / module")
+box(122, 76, 30, 16, "Lab bench PSU", "#fce5cd", "set 5.0 V, current limit 3 A")
 pin(122, 84, "+5 V", "left")
 pin(122, 79, "−  GND", "left")
 
@@ -97,7 +98,7 @@ pin(122, 79, "−  GND", "left")
 ax.plot([104, 109], [84, 86.5], color=BLACK, lw=2.5)
 ax.plot(104, 84, "o", color=BLACK, ms=5)
 ax.plot(110, 84, "o", mfc="white", color=BLACK, ms=5)
-ax.text(107, 87.5, "ON/OFF switch", ha="center", fontsize=9, weight="bold")
+ax.text(107, 87.5, "PSU OUTPUT on/off", ha="center", fontsize=9, weight="bold")
 
 wire([(122, 84), (110, 84)], RED)
 wire([(104, 84), (70, 84), (70, 71.7)], RED, label="+5 V servo power",
@@ -110,7 +111,7 @@ ax.plot([76, 80], [76, 76], color=BLACK, lw=2)
 ax.plot([74, 74], [74, 78], color=BLACK, lw=2.5)
 ax.plot([76, 76], [74.5, 77.5], color=BLACK, lw=2.5)
 ax.text(73.3, 78.0, "+", fontsize=10, weight="bold", ha="center")
-ax.text(57, 76, "470–1000 µF\nelectrolytic\n(− leg to GND)", fontsize=8,
+ax.text(57, 76, "capacitor fitted\non board (check\nvalue ≥ 470 µF)", fontsize=8,
         ha="center", va="center")
 ax.annotate("", xy=(73, 76), xytext=(62, 76),
             arrowprops=dict(arrowstyle="->", color=GREY))
@@ -129,11 +130,11 @@ for i, (ch, joint) in enumerate(servos):
 # ---- Notes ---------------------------------------------------------------
 notes = (
     "NOTES\n"
-    "1. Servo power comes ONLY from the 5 V adapter via V+. Never join the adapter +5 V to the Nano 5V pin.\n"
+    "1. Servo power comes ONLY from the bench PSU into the green V+ terminal. Leave the header V+ pin empty; never join it to the Nano 5V.\n"
     "2. Grounds are shared: Nano GND ↔ PCA9685 GND; the PCA9685 links its logic GND and V+ GND on the board.\n"
     "3. Servo plug orientation on each 3-pin header: brown/black = GND, red = V+, orange/yellow = PWM signal.\n"
     "4. Check polarity and V+/GND for shorts with a multimeter before switching on. Label every servo lead with its channel.\n"
-    "5. Switch the servo supply OFF while uploading firmware. Do not run the unmodified starter code on the arm."
+    "5. Turn PSU OUTPUT off while uploading firmware or rewiring. Do not run the unmodified starter code on the arm."
 )
 ax.text(3, 2, notes, fontsize=9.5, va="bottom", ha="left", family="monospace",
         bbox=dict(boxstyle="round,pad=0.6", fc="#f4f4f4", ec=GREY))
