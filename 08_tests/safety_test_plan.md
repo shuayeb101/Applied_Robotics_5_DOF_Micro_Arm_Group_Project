@@ -59,4 +59,4 @@ Group work breakdown, draft 05_firmware/protocol.md, 08_tests/integrated_tests.c
 
 The university lab's approved procedures and supervisor's instructions govern any actual powered tests. This is a student prototype validation plan, not a certification or legal compliance assessment.
 
-AI-assisted draft for team review; disclose under repository working rules.
+
