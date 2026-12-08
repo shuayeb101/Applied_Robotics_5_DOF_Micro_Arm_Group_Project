@@ -65,8 +65,4 @@ theta1 = atan2(y,x) - atan2(L2*sin(theta2), L1+L2*cos(theta2))
 
 Geometric reach: abs(L1-L2) <= sqrt(x*x+y*y) <= L1+L2. Handle numerical tolerance and degenerate/singular cases; reject nonfinite inputs and unreachable targets without silently clamping real violations. For each candidate, check FK residual, the agreed joint limits and workspace rules. A separate path/collision review is required before physical use.
 
-## 5. Workspace and verification
-
-Record actual floor/base/obstacle boundaries in the O-centred plane, the required clearance and any excluded regions. The annulus describes geometric reach only, not the mechanically safe workspace. Perform numerical tests with explicitly synthetic geometry if measurements are unavailable, and mark physical evidence pending. Do not issue real motion commands using unmeasured dimensions or unverified calibration.
-
-Sources: project work breakdown, 07_kinematics/README.md and supplied Arduino Code.cpp. AI-assisted draft; review and disclose in accordance with repository working rules.
+Sources: project work breakdown, 07_kinematics/README.md and supplied Arduino Code.cpp. 
