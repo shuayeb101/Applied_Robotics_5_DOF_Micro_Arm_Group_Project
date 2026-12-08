@@ -57,6 +57,3 @@ P1/P3 still need measured geometry and a fixed reference point, and P4 must prov
 
 Practical limitations include servo backlash and repeatability, horn misalignment, compliant printed links, measurement resolution, gravity and torque effects, changing tool geometry, and the lack of independently measured external position feedback. Numerical singularities reduce controllability near workspace boundaries. A static 2D centre-line model cannot represent full self-collision, link thickness, swept volume, base yaw, cables, obstacles or gripper volume. The sampled trajectory check is a useful additional verification layer but cannot certify safety. The arm must not be moved based on synthetic parameters; actual controller integration and supervised physical evidence remain pending. The final report must explicitly distinguish expected, simulated and observed results.
 
-## AI assistance
-
-ChatGPT assisted the Python code, independent calculation, documentation and numerical execution. The student and group must review, reproduce, adapt and disclose this work as required by the brief. No physical data have been invented.
