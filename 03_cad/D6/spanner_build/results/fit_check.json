@@ -33,6 +33,13 @@
    "result": "clear"
   },
   {
+   "servo": "servo_elbow",
+   "part": "Arm",
+   "status": "original",
+   "depth_mm": 0.0,
+   "result": "clear"
+  },
+  {
    "servo": "servo_wrist",
    "part": "Arm",
    "status": "original",

@@ -16,13 +16,14 @@ Change (everything else is the v2 head, unchanged)
   base plate and plinth too). Its inner face is where the v2 channel ended, so
   the slider hits it 1.0 mm (~7 deg of servo) past full open. At that point the
   rack is still meshed (3.5 mm past the mesh point, more than one tooth).
-* A GROOVE along the head's slanted (dovetail) face, 1.6 mm deep, for the
-  slider v3's tongue (group's idea): the slider can't rock or lift out of the
-  dovetail even if the dovetail's thin top lip bends. The groove stops at the
-  end wall.
+* A SLOT cut UP into the head's slanted (dovetail) part for slider v3's fin
+  (group's idea). The fin hooks behind the slot's inner lip, so the slider
+  can't slide sideways off the dovetail or rock out of it. The dovetail wall
+  is raised to z 10 (outside the jaw's path) to give the slot a 2.5 mm roof.
+  The slot stops at the end wall.
 * The slider now goes in from the -y end (under the fixed jaw, through the
   same channel), BEFORE the head is screwed on (spanner_build step 7/8).
-* Use with GripperSpannerSlider_v3 (tongue + flange); jaw v2 and pinion v3 unchanged.
+* Use with GripperSpannerSlider_v3 (fin); jaw v2 and pinion v3 unchanged.
 
 Run:  python3 make_head_v3.py   -> ../stl/GripperSpannerHead_v3.stl + checks
 AI-assisted (Claude Code). CAD only: print and dry-fit before relying on it.
@@ -34,33 +35,28 @@ import spanner_gripper as sg
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "stl", "GripperSpannerHead_v3.stl")
 END_T = 2.0          # end wall thickness
-# Tongue and groove on the dovetail's slanted face (suggested by the group, 9 Dec 2026):
-# a tongue along the slider's slanted face runs in a matching groove in the head's
-# slanted face, so the slider can't rock or lift out of the dovetail.
-TONGUE_D = 1.2       # how far the tongue stands out from the slider's slant (horizontal)
-TONGUE_Z = (4.6, 6.2)  # tongue height range at the slant (pre-lift frame, slider bottom at z 2)
-GROOVE_CLEAR = 0.25  # groove = tongue + this all round
+# Tongue (fin) up into the dovetail (group's idea, 9 Dec 2026): a fin stands UP from the
+# slider's slanted face into a slot cut up into the head's slanted (diagonal) part. The
+# slider can then neither slide sideways off the dovetail nor rock out of it; the
+# dovetail and the slot's roof stop it lifting.
+FIN_X = (5.6, 6.8)   # fin, across x (pre-lift frame: slider bottom at z 2)
+FIN_TOP = 7.2        # fin top
+SLOT_CLEAR = 0.25    # slot = fin + this all round
+WALL_TOP = 10.0      # dovetail wall raised from 8.6 (x >= WALL_X only, clear of the jaw at x <= 4.2)
+WALL_X = 4.6
 
 
-def slant_x(p, z, clear=0.0):
-    """x of the slider's slanted (dovetail) face at height z."""
+def slant_z(p, x):
+    """z of the slider's slanted (dovetail) face at x."""
     b, t = p['base_t'], p['slider_top']
-    return p['slider_right_bot'] + clear + (p['slider_right_top'] - p['slider_right_bot']) * (z - b) / (t - b)
+    return b + (p['slider_right_bot'] - x) * (t - b) / (p['slider_right_bot'] - p['slider_right_top'])
 
 
-def tongue_xz(p, grow=0.0):
-    """(x, z) outline of the tongue: flat top (holds against lift), steep underside (prints
-    without support), rooted 0.4 mm inside the slider. grow > 0 gives the groove."""
-    z0, z1 = TONGUE_Z
-    xo = slant_x(p, z1) + TONGUE_D
-    zc = z1 - 0.5                                   # bottom of the short vertical outer face
-    # steep underside from (xo, zc) down to the slant (~15 deg off vertical, prints without support)
-    k = (p['slider_right_top'] - p['slider_right_bot']) / (p['slider_top'] - p['base_t'])
-    zb = (xo - zc - p['slider_right_bot'] + k * p['base_t']) / (k - 1) * -1
-    zb = max(zb, z0)
-    pts = [(slant_x(p, z1) - 0.4, z1 + grow), (xo + grow, z1 + grow), (xo + grow, zc - grow * 0.4),
-           (slant_x(p, zb) + grow * 0.6, zb - grow), (slant_x(p, zb) - 0.4, zb - grow)]
-    return pts
+def fin_xz(p, grow=0.0):
+    """(x, z) outline of the fin (grow = 0) or the head's slot (grow = SLOT_CLEAR)."""
+    x0, x1 = FIN_X[0] - grow, FIN_X[1] + grow
+    zb = lambda x: max(slant_z(p, x) - (0.3 if grow else 0.6), p['base_t'] + 0.05)
+    return [(x0, zb(x0)), (x1, zb(x1)), (x1, FIN_TOP + grow), (x0, FIN_TOP + grow)]
 
 
 def make_head_v3(p, d, end_t=END_T):
@@ -68,7 +64,8 @@ def make_head_v3(p, d, end_t=END_T):
     y1 = d['y_hi']
     head += sg.box(p['x_left'], y1 - 0.01, 0, p['wall_out'], y1 + end_t, p['base_t'])    # base plate
     head += sg.box(-4.6, y1 - 0.01, 0, p['wall_out'], y1 + end_t, p['slider_top'] + 0.5)  # end wall
-    head -= sg.ext_xz(tongue_xz(p, GROOVE_CLEAR), d['y_lo'] - 1, y1)      # groove, stops at the end wall
+    head += sg.box(WALL_X, d['y_lo'], p['slider_top'], p['wall_out'], y1 + end_t, WALL_TOP)  # thicker roof over the slot
+    head -= sg.ext_xz(fin_xz(p, SLOT_CLEAR), d['y_lo'] - 1, y1)          # slot, stops at the end wall
     z = sg.zoff_v2(p)
     head = sg.mount_v2({'head': head}, p, d)['head']              # plinth, window, counterbores (v2)
     head += sg.box(p['x_left'], y1 - 0.01, p['tab_top'], p['wall_out'], y1 + end_t, z + 0.01)  # plinth under the wall
