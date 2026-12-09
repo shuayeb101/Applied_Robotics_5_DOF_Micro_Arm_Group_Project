@@ -44,7 +44,7 @@ P = dict(
     tab_top=2.5,                               # servo tab top above plate front face
     boss_top=10.8,                             # SG90 boss (base of the spline) above plate front face
     boss_r=6.3,                                # boss radius 5.9 + clearance
-    cbore_d=4.4, cbore_floor=1.5,              # counterbore so the supplied short tab screws reach
+    cbore_d=4.4, cbore_floor=1.5,              # counterbore (build: supplied tab screws too short, use M2 x 10)
     case_l=22.8, case_w=12.4, case_clear=0.25, # SG90 case (datasheet max) for the plinth window
     # drive
     module=1.0, teeth=16, pressure=20.0, backlash=0.15,
@@ -279,8 +279,8 @@ def zoff_v2(p):
 def mount_v2(parts, p, d):
     """v2: lift every part by zoff and stand the head on a plinth that rests on the
     servo tabs. The case and boss pass through the plinth window. Tab screws go
-    head plinth -> tab -> FrontPlate -> ArmFront post; counterbored so the supplied
-    SG90 tab screws (~8 mm) are long enough."""
+    head plinth -> tab -> FrontPlate -> ArmFront post; counterbored. On the build the
+    supplied SG90 tab screws were too short: use M2 x 10 bolts."""
     z = zoff_v2(p)
     out = {k: m.translate((0, 0, z)) for k, m in parts.items()}
     wx0, wy0, wx1, wy1 = p['window']

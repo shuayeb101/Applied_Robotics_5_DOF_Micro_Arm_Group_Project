@@ -33,13 +33,6 @@
    "result": "clear"
   },
   {
-   "servo": "servo_elbow",
-   "part": "Arm",
-   "status": "original",
-   "depth_mm": 0.0,
-   "result": "clear"
-  },
-  {
    "servo": "servo_wrist",
    "part": "Arm",
    "status": "original",
@@ -205,7 +198,7 @@
    "worst_mm": 0.0,
    "blocked_by": "",
    "result": "OK",
-   "note": "stack: 1.5 head floor + 2.5 tab + 2 plate, then 3.1 mm into the ArmFront post: the supplied ~8 mm SG90 tab screw is long enough"
+   "note": "stack: 1.5 head floor + 2.5 tab + 2 plate, then 3.1 mm into the ArmFront post: the supplied SG90 tab screws were too short on the build: use M2 x 10 (tip at -6, 1 mm past the post, clear)"
   },
   {
    "step": 7,
@@ -214,7 +207,7 @@
    "worst_mm": 0.0,
    "blocked_by": "",
    "result": "OK",
-   "note": "stack: 1.5 head floor + 2.5 tab + 2 plate, then 3.1 mm into the ArmFront post: the supplied ~8 mm SG90 tab screw is long enough"
+   "note": "stack: 1.5 head floor + 2.5 tab + 2 plate, then 3.1 mm into the ArmFront post: the supplied SG90 tab screws were too short on the build: use M2 x 10 (tip at -6, 1 mm past the post, clear)"
   },
   {
    "step": 8,

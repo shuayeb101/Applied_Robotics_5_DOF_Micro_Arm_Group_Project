@@ -21,7 +21,7 @@ Older designs (the original supplied arm, D0–D5, mini claw, superseded parts) 
 | 11 | `GripperSpannerPinion_v3.stl` | new (fits the SG90 spline) |
 | 12 | `SwingTrack_v2_twistlock.stl` | new (9 Dec 2026): ring under the Swing disc that carries the arm on the base, with a notched lip the Swing's hooks lock under so it can't lift off |
 
-Plus 7 × UK 2p coins (or about 50 g of filler) in the counterweight pocket, 5 × SG90 with their horns and screws, and 2 × M2 × 6 self-tapping screws to fix the base horn to the Swing.
+Plus 7 × UK 2p coins (or about 50 g of filler) in the counterweight pocket, 5 × SG90 with their horns and screws, 2 × M2 × 6 self-tapping screws to fix the base horn to the Swing, and 2 × M2 × 10 bolts for the gripper head (the supplied servo tab screws are too short).
 
 The same 12 parts, already in print orientation with settings, are in [`print_package/D6_print_files.zip`](print_package/) (`PRINT_SHEET.txt` inside).
 

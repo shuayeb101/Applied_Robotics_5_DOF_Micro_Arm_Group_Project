@@ -6,7 +6,7 @@
 >
 > **v2 (use this): fits the real SG90 stack.** v1 assumed the servo case stuck out only 2.3 mm past the FrontPlate and put the head's base flat on the plate. On the real arm (measured from the supplied `ArmFront` and `FrontPlate` slots and the SG90 datasheets), the case passes **through** the FrontPlate window and the servo **tabs sit on the plate's front face**. Above them: the case top is at 6.8 mm, the round boss reaches 10.8 mm and the spline about 13.5 mm. So the v1 head base sat where the tabs are, and the v1 pinion was ~8 mm below the spline. v1 can't be assembled.
 >
-> v2 (`GripperSpanner*_v2.stl`, made by `spanner_gripper.py` with no flags) keeps the v1 mechanism exactly and lifts it **8.3 mm**, so the pinion sits on the spline just above the boss. The head stands on a **plinth that rests on the servo tabs**: the case and boss pass through the plinth window, and the plinth is hollowed from underneath with 2.4 mm walls. The two head screws are **counterbored**, so the **supplied SG90 tab screws** (~8 mm) reach through 1.5 mm of head, the 2.5 mm tab and the 2 mm plate into the ArmFront post. You don't need longer screws. Every v2 dimension, assembly step and wire path is checked in `../spanner_build/fit_check.py`. The mechanism sections below (1–3a) are unchanged from v1.
+> v2 (`GripperSpanner*_v2.stl`, made by `spanner_gripper.py` with no flags) keeps the v1 mechanism exactly and lifts it **8.3 mm**, so the pinion sits on the spline just above the boss. The head stands on a **plinth that rests on the servo tabs**: the case and boss pass through the plinth window, and the plinth is hollowed from underneath with 2.4 mm walls. The two head screws are **counterbored** and go through 1.5 mm of head, the 2.5 mm tab and the 2 mm plate into the 3 mm ArmFront post. **Build note (Dec 2026):** the supplied SG90 tab screws were too short for this stack and the holes too tight, so Head v3 opens the holes to Ø2.8 and the parts list now calls for **2 × M2 × 10 bolts** (M2 × 12 also fits: the space under the posts is clear). Every v2 dimension, assembly step and wire path is checked in `../spanner_build/fit_check.py`. The mechanism sections below (1–3a) are unchanged from v1.
 
 
 **Status: designed and checked in CAD only. Not yet printed or tested.** Nothing here
@@ -91,7 +91,7 @@ nominal geometry; they are not a substitute for printed trials.
 | `GripperSpannerJaw_v2.stl` | 1 | **jaw face down** (rotate in the slicer) | no supports |
 | `GripperSpannerPinion_v3.stl` (use instead of v2; same gear, spline socket from the supplied `GripperGear`, made by `make_pinion_v3.py`) | 1 | flat | 100 % infill; 0.12 mm layers if you can |
 | Original `FrontPlate` | 1 | – | unchanged |
-| SG90 tab screws (supplied with the servo) | 2 | – | through the head counterbores, servo tabs and FrontPlate into the ArmFront posts |
+| M2 × 10 bolts (M2 × 10–12; the supplied SG90 tab screws are too short) | 2 | – | through the head counterbores (Ø2.8), servo tabs and FrontPlate, threaded into the ArmFront posts |
 | M2 × 8 screw | 1 | – | jaw to slider (self-tapping into a 1.6 mm pilot hole) |
 | SG90 horn screw (supplied) | 1 | – | holds the pinion on the spline |
 
@@ -123,7 +123,7 @@ python3 simulate.py                  # motion + statics check -> sim/  (~30 s)
 ## 6. Assembly
 
 1. Hold the FrontPlate on the ArmFront end. Push the gripper servo in case-first through the plate window into the ArmFront bay. The tabs end up on the plate's front face, and the wire comes out at the shaft end inside the bay (as in the supplied build).
-2. Put the head on (plinth onto the tabs, case through its window). Drive the two supplied tab screws down the counterbores through head, tab and plate into the ArmFront posts. Fit these screws **before** the pinion, because the pinion covers one of them.
+2. Put the head on (plinth onto the tabs, case through its window). Drive the two M2 × 10 bolts down the counterbores through head, tab and plate into the ArmFront posts. Fit these screws **before** the pinion, because the pinion covers one of them.
 3. Slide the slider into the channel from the open (high-y) end, teeth toward the shaft.
 4. Command the servo to the calibrated **CLOSED** angle. Press the pinion onto the spline
    so the jaw gap is about 1 mm, then fit the horn screw.

@@ -23,6 +23,8 @@ Change (everything else is the v2 head, unchanged)
   The slot stops at the end wall.
 * The slider now goes in from the -y end (under the fixed jaw, through the
   same channel), BEFORE the head is screwed on (spanner_build step 7/8).
+* The 2 head screw holes are opened from 2.3 to 2.8 mm (build: the printed v2
+  holes were too small for the screws and had to be drilled).
 * Use with GripperSpannerSlider_v3 (fin); jaw v2 and pinion v3 unchanged.
 
 Run:  python3 make_head_v3.py   -> ../stl/GripperSpannerHead_v3.stl + checks
@@ -44,6 +46,7 @@ FIN_TOP = 7.2        # fin top
 SLOT_CLEAR = 0.25    # slot = fin + this all round
 WALL_TOP = 10.0      # dovetail wall raised from 8.6 (x >= WALL_X only, clear of the jaw at x <= 4.2)
 WALL_X = 4.6
+SCREW_D = 2.8        # head screw holes: v2 modelled 2.3 mm, which printed too small (had to be drilled)
 
 
 def slant_z(p, x):
@@ -69,6 +72,8 @@ def make_head_v3(p, d, end_t=END_T):
     z = sg.zoff_v2(p)
     head = sg.mount_v2({'head': head}, p, d)['head']              # plinth, window, counterbores (v2)
     head += sg.box(p['x_left'], y1 - 0.01, p['tab_top'], p['wall_out'], y1 + end_t, z + 0.01)  # plinth under the wall
+    for hx, hy in p['hole_xy']:                                   # bigger screw holes (build: v2 too small)
+        head -= sg.cyl(hx, hy, -1, 80, SCREW_D / 2, 32)
     return head
 
 

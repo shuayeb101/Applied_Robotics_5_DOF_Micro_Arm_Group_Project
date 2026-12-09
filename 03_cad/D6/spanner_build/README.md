@@ -19,7 +19,7 @@ Every objective that applies to the mechanical design, from the brief (CT6056 ca
 | G3 | All servos fit; size taken from the supplied slots (group) | **Met.** 5/5 SG90s, 0.00 mm overlap; model checked against all 5 slots and 2 datasheets | `fit_check.py` FIT |
 | G4 | Assembled step by step by hand (group) | **Met.** 10 moves, 8 screw accesses clear; lid reachable with the arm fitted | `fit_check.py` ASSY |
 | G5 | Room for the wires (group) | **Met.** No new material in any wire path; base wire lane under 3 clips; swing ≥ 12 mm above it; counterweight 45 mm from the arm bundle | `fit_check.py` WIRE |
-| G6 | Uses the supplied servo horns and screws (group) | **Met.** Horns under the swing and on the fork outer faces as supplied; supplied tab screws fix the spanner head (counterbored) | spanner README §4 |
+| G6 | Uses the supplied servo horns and screws (group) | **Met.** Horns under the swing and on the fork outer faces as supplied; the spanner head is fixed with 2 × M2 × 10 bolts (the supplied tab screws proved too short on the build) | spanner README §4 |
 | B1 | Build on the supplied resources; keep them traceable (brief, files) | **Met.** Supplied parts untouched in `00_baseline/`; Foot and Swing keep 0.00 mm³ of original material removed (except the v3 horn lock, which opens the Swing hub pocket Ø6 → Ø7.9 and adds a Ø5 screwdriver hole: 135 mm³, on purpose); links, ArmFront, FrontPlate unchanged | ASM-3, ASM-5 |
 | B2 | Assemble progressively, check free movement and self-collision at every joint (Task 2.6) | **Design: met.** Range test of every joint from HOME; 34,447-pose collision sweep | D6 video, `full_designs` COL |
 | B3 | Cables: bend radius, strain relief, full range without pulling a connector (Task 2.7) | **Design: met.** The base wire doesn't twist (the base servo is static) and is held in a lane. The arm bundle turns with the swing. Leave a ~60 mm slack loop for ±90°. **Build:** check after routing | `fit_check.py` WIRE |
@@ -80,7 +80,7 @@ The model is validated against the supplied parts. Each servo placed this way ov
 
 Two things this changed compared with earlier versions:
 
-- **The spanner v1 head sat where the servo tabs are**, and its pinion was ~8 mm below the spline. **v2** lifts the mechanism 8.3 mm onto the spline. It stands on a hollow plinth that rests on the tabs, with the case and boss passing through its window. Its counterbored screws let the **supplied SG90 tab screws** reach the ArmFront posts.
+- **The spanner v1 head sat where the servo tabs are**, and its pinion was ~8 mm below the spline. **v2** lifts the mechanism 8.3 mm onto the spline. It stands on a hollow plinth that rests on the tabs, with the case and boss passing through its window. It is screwed down through the tabs into the ArmFront posts. On the build the supplied SG90 tab screws were too short for the stack (1.5 mm head floor + 2.5 mm tab + 2 mm plate, then a 3 mm post), so use **M2 × 10 bolts**.
 - **The swing sits higher** than first assumed: 33.7 mm, set by the base servo and horn stack, instead of 27.2 mm. The counterweight now clears the foot by **8.7 mm**, not 2.6 mm. All results below use the corrected height.
 
 ![Fit sections](results/fit_sections.png)
@@ -98,7 +98,7 @@ Two things this changed compared with earlier versions:
 | 5 | 7 × 2p coins (felt shim) into the pocket, lid on, M3 lid screw | from above | clear, and still reachable with the whole arm fitted |
 | – | ArmSpring, elbow SG90, Arm, wrist SG90, ArmFront as in the supplied build (horns on the forks' outer faces) | – | supplied parts, unchanged |
 | 6 | Gripper SG90 through the FrontPlate window into the ArmFront bay, case first | pushed in | clear |
-| 7 | `GripperSpannerHead_v3` (closed +y end, 9 Dec 2026) over the case onto the tabs. 2 supplied tab screws down the counterbores (head → tab → plate → post) | pushed on; screws along the shaft | clear |
+| 7 | `GripperSpannerHead_v3` (closed +y end, 9 Dec 2026) over the case onto the tabs. **2 × M2 × 10 bolts** (M2 × 10–12; the supplied SG90 tab screws are too short) down the Ø2.8 counterbored holes (head → tab → plate), threaded into the ArmFront posts | pushed on; screws along the shaft | clear |
 | 8 | `GripperSpannerSlider_v3` (fin up into the head's slot, 9 Dec 2026) into the dovetail from the **−y end** (the fixed-jaw end; it passes under the fixed jaw), fin in the slot in the head's slanted wall. The +y end is closed by the end wall, which stops the slider 1 mm past full open so it can't run off the pinion and fall out | slid in from −y | clear (`spanner_gripper/make_head_v3.py`) |
 | 9 | Servo to CLOSED. Press `GripperSpannerPinion_v3` onto the spline (1 mm jaw gap), then fit the horn screw. | pressed on | press fit 0.03 mm |
 | 10 | `GripperSpannerJaw_v2` onto the slider tenon, then its M2 × 8 screw | pushed on | clear |
@@ -173,6 +173,7 @@ The BOM is in `../../../old_data/other_designs/full_designs_D0-D6_comparison/ass
 | 5 × SG90 with their horns and screws | supplied | horns: base (under the swing), shoulder, elbow, wrist (on the fork outer faces) |
 | 7 × UK 2p coins, felt shim, M3 × 10 self-tapper | – | counterweight |
 | M2 × 8 self-tapper | – | jaw to slider |
+| 2 × M2 × 10 bolts (10–12 mm) | – | gripper head through the servo tabs into the ArmFront posts (supplied tab screws too short) |
 | 2-part epoxy (or gel superglue), isopropyl alcohol, fine sandpaper | – | glue `SwingTrack_v2_twistlock` to the foot (step 2b) |
 
 ## Firmware and test notes for the other subsystems

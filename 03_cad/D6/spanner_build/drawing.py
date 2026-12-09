@@ -133,7 +133,7 @@ def main():
                                                         f"bore Ø{p['spline_d']} on the SG90 spline")
     note(ax, (p["shaft_y"], p["boss_top"] - 1), (32, -10), f"SG90 boss top {p['boss_top']} (MEASURE)")
     note(ax, (p["hole_xy"][0][1], 4), (-18, 30), f"counterbore Ø{p['cbore_d']}, floor {p['cbore_floor']} on the tab;\n"
-                                                  "supplied tab screw → tab → plate → ArmFront post")
+                                                  "M2 × 10 bolt → tab → plate → ArmFront post")
     gap0 = p["fixed_face_y"]
     dim(ax, (gap0, z + p["jaw_tip_z"] + 3), (gap0 + p["gap_min"], z + p["jaw_tip_z"] + 3),
         f"gap {p['gap_min']}…{d['g_max']:.1f} over {p['travel_deg']:.0f}°", off=(12, 2))

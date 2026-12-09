@@ -293,7 +293,7 @@ def test_assembly():
         dep, w = screw_access(top, shaft, fixed7, r=2.0)
         rec(7, f"head/tab screw at FrontPlate ({hx}, {hy})", "screwdriver down the counterbore", dep, w,
             "stack: 1.5 head floor + 2.5 tab + 2 plate, then 3.1 mm into the ArmFront post: "
-            "the supplied ~8 mm SG90 tab screw is long enough")
+            "the supplied SG90 tab screws were too short on the build: use M2 x 10 (tip at -6, 1 mm past the post, clear)")
     # 8. slider into the dovetail from the open (high-y) end
     sl = P["GripperSpannerSlider_v3"].mesh
     along = am.FPS_TO_AF[:3, 1]
