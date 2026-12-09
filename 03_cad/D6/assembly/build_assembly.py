@@ -123,7 +123,7 @@ def build():
     # gripper servo: shaft at FPS (-10, 22.85), tabs on the plate front face, body towards -FPS y
     sv = place(sg90(), np.array([[0, 1, 0], [-1, 0, 0], [0, 0, 1]]).T, (-10.0, 22.85, -15.9))
     parts['Servo_Gripper'] = fps_to_world(sv)
-    for nm in ('GripperSpannerHead_v3', 'GripperSpannerSlider_v2', 'GripperSpannerJaw_v2',
+    for nm in ('GripperSpannerHead_v3', 'GripperSpannerSlider_v3', 'GripperSpannerJaw_v2',
                'GripperSpannerPinion_v3'):
         parts[nm] = fps_to_world(load(nm + '.stl', NEW))
     return parts

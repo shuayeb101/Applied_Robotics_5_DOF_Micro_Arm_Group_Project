@@ -105,7 +105,7 @@ def main():
     items = [(P["ArmFront"].mesh, I, "original", ""), (P["FrontPlate"].mesh, I, "original", ""),
              (fc.SERVO, Tg, "servo", ""), (P["GripperSpannerHead_v3"].mesh, I, "new", ""),
              (P["GripperSpannerPinion_v2"].mesh, I, "new", ""),
-             (P["GripperSpannerSlider_v2"].mesh, I, "new", ""), (P["GripperSpannerJaw_v2"].mesh, I, "new", "")]
+             (P["GripperSpannerSlider_v3"].mesh, I, "new", ""), (P["GripperSpannerJaw_v2"].mesh, I, "new", "")]
     draw(axs[1, 1], items, yax, (0, 1, 0), (0, 2),
          "Gripper: section through the SG90 shaft (tool frame)\nArmFront post | FrontPlate | tabs | "
          "spanner v2 plinth; pinion on the spline", ((20, 100), (-14, 26)))

@@ -1,4 +1,4 @@
-"""Gripper demo video (Head v3), step 1: parts, per-frame matrices, section insets.
+"""Gripper demo video (Head v3 + Slider v3), step 1: parts, per-frame matrices, section insets.
 Run from this folder: python3 gen_grip.py && npm install && mkdir -p shots; python3 -m http.server 8766 & then node cap.js;
 then ffmpeg (see ../../twist_lock/demo/gen.py) -> ../renders/gripper_head_v3_demo.mp4. AI-assisted (Claude Code)."""
 import json, sys, math
@@ -19,7 +19,7 @@ T = lambda m: sg.to_trimesh(m)
 head3 = trimesh.load(D6 / "stl" / "GripperSpannerHead_v3.stl")
 head2 = T(sg.mount_v2({'head': sg.make_head(p, d)}, p, d)['head'])
 face0 = p['fixed_face_y'] + p['gap_min']
-slider = T(sg.make_slider(p, d, face0).translate((0, 0, Z)))
+slider = trimesh.load(D6 / "stl" / "GripperSpannerSlider_v3.stl")       # v3: hold-down flange
 jaw = T(sg.make_jaw(p, d, face0).translate((0, 0, Z)))
 pin = T(sg.make_pinion(p, d).translate((0, 0, Z)))
 servo = am.sg90_mesh(); servo.apply_transform(am.frame_from_axes((-10, 22.85, 0.0), (0, 1, 0), (0, 0, 1)))
@@ -50,6 +50,7 @@ def rotz_about(a):
 
 CAM_SIDE = (-150.0, 22.0, 190.0, (-6, 22, 28))
 CAM_TOP = (125.0, 32.0, 185.0, (-4, 34, 16))
+CAM_END = (-140.0, 25.0, 230.0, (-4, 24, 22))
 # (dur, travel mm (gap-1), head, rack slip (mm beyond travel), objects, cam, caption)
 seq = [
     (1.2, 0, "v3", 0, "", CAM_SIDE, "Spanner gripper with Head v3: fixed jaw + sliding jaw on a rack"),
@@ -69,8 +70,11 @@ seq = [
     (0.8, TRAV, "v3", 0, "", CAM_TOP, "NEW Head v3: same over-travel"),
     (1.4, TRAV + WALL, "v3", 0, "", CAM_TOP, "Head v3: the end wall stops the slider 1 mm past full open, rack still meshed"),
     (1.2, TRAV + WALL, "v3", 0, "", CAM_TOP, "Calibrate the firmware open limit ~5° short of the wall"),
-    (1.6, 0, "v3", 0, "", CAM_SIDE, "Closed. Only the head is reprinted: slider, jaw and pinion v3 are unchanged"),
-    (0.8, 0, "v3", 0, "", CAM_SIDE, "Closed. Only the head is reprinted: slider, jaw and pinion v3 are unchanged"),
+    (1.6, TRAV / 2, "v3", 0, "", CAM_END, "Slider v3: a flange along the rack side runs under the pinion"),
+    (2.4, TRAV / 2, "v3", 0, "", CAM_END, "Upward: pinion holds the flange (0.2 mm gap), dovetail holds the other side"),
+    (2.0, TRAV / 2, "v3", 0, "", CAM_END, "Sideways: dovetail wall on one side, pinion teeth on the other"),
+    (1.6, 0, "v3", 0, "", CAM_SIDE, "Reprint the head (v3) and the slider (v3). Jaw v2 and pinion v3 are unchanged"),
+    (1.0, 0, "v3", 0, "", CAM_SIDE, "Reprint the head (v3) and the slider (v3). Jaw v2 and pinion v3 are unchanged"),
 ]
 ease = lambda t: 0.5 - 0.5 * math.cos(math.pi * min(max(t, 0), 1))
 st = dict(tr=0.0, slip=0.0, cam=CAM_SIDE)
@@ -82,7 +86,7 @@ for dur, tr_, head, slip, obj, cam, cap in seq:
         c = tuple(s0["cam"][k] + (cam[k] - s0["cam"][k]) * t for k in range(3)) + \
             (tuple(a + (b - a) * t for a, b in zip(s0["cam"][3], cam[3])),)
         frames.append(dict(tr=s0["tr"] + (tr_ - s0["tr"]) * t, slip=s0["slip"] + (slip - s0["slip"]) * t,
-                           head=head, obj=obj, cam=c, cap=cap))
+                           head=head, obj=obj, cam=c, cap=cap, cross=cam is CAM_END))
     st.update(tr=tr_, slip=slip, cam=cam)
 print(len(frames), "frames")
 out = []
@@ -103,7 +107,7 @@ for f in frames:
         m["cyl"] = M(am.tr(XC, YF + CYL_D / 2, 38.0))
     out.append(dict(M=m, vis=vis, cam=f["cam"], cap=f["cap"]))
 json.dump(dict(parts=meta, frames=out, legend=[["#9aa4ad", "Head v3 (closed end)"], ["#b9a0a0", "Head v2 (old, open end)"],
-                                               ["#f0a500", "slider + sliding jaw"], ["#3a8f5a", "pinion"], ["#2b6cb0", "gripper SG90"]]),
+                                               ["#f0a500", "slider v3 + sliding jaw"], ["#3a8f5a", "pinion"], ["#2b6cb0", "gripper SG90"]]),
           open(OUT / "frames.json", "w"))
 
 # section insets along the channel (x = 2)
@@ -114,7 +118,26 @@ def sec(mesh):
     Mx = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0], [0, 0, 0, 1.0]])
     pp, _ = s.to_2D(to_2D=Mx); return pp.polygons_full
 S = {"v2": sec(head2), "v3": sec(head3)}; SS = sec(slider) + sec(jaw)
+def xsec(mesh, y):
+    s_ = mesh.section(plane_origin=[0, y, 0], plane_normal=[0, 1, 0])
+    if s_ is None: return []
+    Mx = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]])
+    pp, _ = s_.to_2D(to_2D=Mx); return pp.polygons_full
 for i, (f, o) in enumerate(zip(frames, out)):
+    if f.get("cross"):
+        fig, ax = plt.subplots(figsize=(4.6, 3.0), dpi=100)
+        y = SY
+        pinr = pin.copy(); pinr.apply_transform(rotz_about(f["tr"] / R))
+        sl_ = slider.copy(); sl_.apply_translation((0, f["tr"], 0))
+        for m_, fc, ec in ((head3, "#c9ced6", "#555"), (sl_, "#f0a500", "#8a5b00"), (pinr, "#3a8f5a", "#1d5c36")):
+            for g in xsec(m_, y):
+                ax.add_patch(MP(np.array(g.exterior.coords), fc=fc, ec=ec, lw=0.6))
+        ax.set_xlim(-12, 10); ax.set_ylim(8, 19); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title("Section across the channel at the pinion", fontsize=9)
+        ax.annotate("flange under\nthe pinion", xy=(-2.2, 10.6), xytext=(-11.5, 8.6), fontsize=8, arrowprops=dict(arrowstyle="->"))
+        ax.annotate("dovetail", xy=(6.5, 13.5), xytext=(6.0, 18.5), fontsize=8, arrowprops=dict(arrowstyle="->"))
+        fig.tight_layout(); fig.savefig(OUT / "inset" / f"{i:04d}.png"); plt.close(fig)
+        continue
     fig, ax = plt.subplots(figsize=(4.6, 3.0), dpi=100)
     for g in S[f["head"]]:
         ax.add_patch(MP(np.array(g.exterior.coords), fc="#c9ced6" if f["head"] == "v3" else "#dcc8c8", ec="#555", lw=0.6))

@@ -16,7 +16,7 @@ Older designs (the original supplied arm, D0–D5, mini claw, superseded parts) 
 | 6 | `ArmFront.stl` | supplied, unchanged |
 | 7 | `FrontPlate.stl` | supplied, unchanged |
 | 8 | `GripperSpannerHead_v3.stl` | new (9 Dec 2026): v2 with the +y end of the slide channel closed, so the slider can't slide out |
-| 9 | `GripperSpannerSlider_v2.stl` | new |
+| 9 | `GripperSpannerSlider_v3.stl` | new (9 Dec 2026): v2 with a flange on its rack side held down by the pinion, so it can't lift or come out sideways |
 | 10 | `GripperSpannerJaw_v2.stl` | new |
 | 11 | `GripperSpannerPinion_v3.stl` | new (fits the SG90 spline) |
 | 12 | `SwingTrack_v2_twistlock.stl` | new (9 Dec 2026): ring under the Swing disc that carries the arm on the base, with a notched lip the Swing's hooks lock under so it can't lift off |

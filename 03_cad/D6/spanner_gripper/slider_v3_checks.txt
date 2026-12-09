@@ -1,0 +1,9 @@
+wrote ../stl/GripperSpannerSlider_v3.stl
+  slider v3 vs head v3, closed..open: 0.0000 mm^3
+  slider v3 vs pinion,  closed..open: 0.0000 mm^3
+  whole slider lifted 0.3 mm, closed..open: min overlap 0.803 mm^3 (>0 = held down)
+  rack side of slider v2 lifted 0.4 mm: min overlap 0.000 mm^3 (nothing holds it down)
+  rack side of slider v3 lifted 0.4 mm: min overlap 1.605 mm^3 (held by the pinion)
+  pushed 0.6 mm sideways: -x into pinion min 4.462, +x into dovetail wall min 50.154 mm^3 (>0 = held)
+  slid in from the -y end (alone in Head v3): 0.0000 mm^3
+  slider v3 1.323 cm^3 (+0.03 g), watertight True

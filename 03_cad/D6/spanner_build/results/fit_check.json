@@ -62,7 +62,7 @@
   },
   {
    "servo": "servo_gripper",
-   "part": "GripperSpannerSlider_v2",
+   "part": "GripperSpannerSlider_v3",
    "status": "new",
    "depth_mm": 0.0,
    "result": "clear"
@@ -211,7 +211,7 @@
   },
   {
    "step": 8,
-   "part": "GripperSpannerSlider_v2 -> dovetail",
+   "part": "GripperSpannerSlider_v3 -> dovetail",
    "how": "slid in from the -y end (Head v3)",
    "worst_mm": 0.0,
    "blocked_by": "",

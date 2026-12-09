@@ -295,13 +295,13 @@ def test_assembly():
             "stack: 1.5 head floor + 2.5 tab + 2 plate, then 3.1 mm into the ArmFront post: "
             "the supplied ~8 mm SG90 tab screw is long enough")
     # 8. slider into the dovetail from the open (high-y) end
-    sl = P["GripperSpannerSlider_v2"].mesh
+    sl = P["GripperSpannerSlider_v3"].mesh
     along = am.FPS_TO_AF[:3, 1]
     dep, w = sweep(sl, I, fixed7, -along, dist=45.0)     # Head v3: +y end closed, slider enters at -y
-    rec(8, "GripperSpannerSlider_v2 -> dovetail", "slid in from the -y end (Head v3)", dep, w)
+    rec(8, "GripperSpannerSlider_v3 -> dovetail", "slid in from the -y end (Head v3)", dep, w)
     # 9. pinion pressed onto the spline (closed position), then its horn screw
     pin = P["GripperSpannerPinion_v2"].mesh
-    fixed9 = fixed7 + [("GripperSpannerSlider_v2", sl, I)]
+    fixed9 = fixed7 + [("GripperSpannerSlider_v3", sl, I)]
     dep, w = sweep(pin, I, fixed9, shaft)
     rec(9, "GripperSpannerPinion_v2 -> spline", "pressed on along the shaft", dep, w)
     ptop = trimesh.transform_points([(-10, 22.85, am.SPANNER_ZOFF + 2.8 + 5.5)], am.FPS_TO_AF)[0]

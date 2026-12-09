@@ -109,7 +109,7 @@ def main():
     z = sg.zoff_v2(p)
     head = trimesh.load(f"{STL}/GripperSpannerHead_v3.stl")
     pin = trimesh.load(f"{STL}/GripperSpannerPinion_v3.stl")
-    sl = trimesh.load(f"{STL}/GripperSpannerSlider_v2.stl")
+    sl = trimesh.load(f"{STL}/GripperSpannerSlider_v3.stl")
     jaw = trimesh.load(f"{STL}/GripperSpannerJaw_v2.stl")
     fp = trimesh.load(f"{am.NEW}/FrontPlate.stl")
     Tfp = am.tr(0, 0, -2.0)

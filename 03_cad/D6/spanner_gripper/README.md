@@ -1,5 +1,7 @@
 # Spanner-inspired gripper (concept + CAD, v2)
 
+> **Slider v3 (9 Dec 2026, print this slider):** the dovetail holds the slider only on its +x side; on the rack (−x) side nothing was above or below it, so if the dovetail rocks or flexes the rack side can lift out of mesh and the slider comes out upward or sideways. `make_slider_v3.py` adds a **0.6 mm flange** along the bottom of the rack side, reaching under the pinion. The pinion's underside sits 0.2 mm above it, so with the pinion's horn screw in, that side can't lift more than 0.2 mm (checks: `slider_v3_checks.txt`). Sideways it is held by the dovetail wall (+x) and the always-meshed pinion (−x). Fits Head v3, jaw v2 and pinion v3 unchanged; +0.03 g.
+>
 > **Head v3 (9 Dec 2026, print this head):** on the build the moving finger fell off because the **slider slid out of the open +y end of the channel**. In v2 the channel is open at both ends and the slider's front is only 1.0 mm from the end at full open, with the rack ~1.4 teeth past the pinion: any over-travel (pinion on the wrong spline tooth, uncalibrated firmware limits) runs the rack off the pinion and the slider is free. `make_head_v3.py` adds a **2 mm end wall** at the +y end. The slider now stops 1.0 mm (~7° of servo) past full open with the rack still meshed (3.5 mm past the mesh point), and it goes in from the **−y (fixed-jaw) end**. Slider, jaw and pinion v3 are unchanged; Head v2 is in `old_data/other_designs/superseded_parts/`. Then calibrate the gripper limits (`spanner_build/README.md` step 10b). Section: `renders/head_v3_end_wall.png`. Demo video (CAD animation): `renders/gripper_head_v3_demo.mp4`, made by `demo/`.
 >
 > **v2 (use this): fits the real SG90 stack.** v1 assumed the servo case stuck out only 2.3 mm past the FrontPlate and put the head's base flat on the plate. On the real arm (measured from the supplied `ArmFront` and `FrontPlate` slots and the SG90 datasheets), the case passes **through** the FrontPlate window and the servo **tabs sit on the plate's front face**. Above them: the case top is at 6.8 mm, the round boss reaches 10.8 mm and the spline about 13.5 mm. So the v1 head base sat where the tabs are, and the v1 pinion was ~8 mm below the spline. v1 can't be assembled.
@@ -85,7 +87,7 @@ nominal geometry; they are not a substitute for printed trials.
 | File (`03_cad/D6/stl/`) | Qty | Print orientation | Notes |
 | --- | --- | --- | --- |
 | `GripperSpannerHead_v3.stl` (v2 + end wall, made by `make_head_v3.py`) | 1 | plinth face (the face that sits on the servo tabs) on the bed | no supports (the plinth pockets bridge ≤ 10 mm); 3 perimeters |
-| `GripperSpannerSlider_v2.stl` | 1 | bottom face on the bed | teeth stand vertical; 100 % infill |
+| `GripperSpannerSlider_v3.stl` (v2 + hold-down flange, made by `make_slider_v3.py`) | 1 | bottom face (with the flange) on the bed | teeth stand vertical; 100 % infill |
 | `GripperSpannerJaw_v2.stl` | 1 | **jaw face down** (rotate in the slicer) | no supports |
 | `GripperSpannerPinion_v3.stl` (use instead of v2; same gear, spline socket from the supplied `GripperGear`, made by `make_pinion_v3.py`) | 1 | flat | 100 % infill; 0.12 mm layers if you can |
 | Original `FrontPlate` | 1 | – | unchanged |
