@@ -17,7 +17,10 @@ Change (everything else is the v2 slider, unchanged)
   on the pinion side. The dovetail holds the +x side as before.
 * Sideways: +x is the dovetail wall, -x is the pinion's teeth (always meshed),
   so with both sides held down it can't come out sideways either.
-* Fits Head v3 (and v2), the v2 jaw and pinion v3 unchanged. It still goes in
+* A TONGUE along the slanted (dovetail) face, 1.2 mm deep with a flat top,
+  running in Head v3's groove (group's idea): the dovetail side can't rock or
+  lift out even if the head's thin dovetail lip bends.
+* Fits Head v3 only (the tongue needs its groove), the v2 jaw and pinion v3 unchanged. It still goes in
   from the -y end of the channel before the pinion is pressed on.
 
 Run:  python3 make_slider_v3.py   -> ../stl/GripperSpannerSlider_v3.stl + checks
@@ -30,6 +33,7 @@ import numpy as np
 import trimesh
 
 import spanner_gripper as sg
+import make_head_v3 as h3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STL = os.path.join(HERE, "..", "stl")
@@ -42,6 +46,7 @@ def make_slider_v3(p, d, face):
     s = sg.make_slider(p, d, face)
     y0, y1 = face - d['slider_back'], face + d['slider_fwd']
     s += sg.box(FLANGE_X, y0, p['base_t'], -0.74, y1, p['base_t'] + FLANGE_T)
+    s += sg.ext_xz(h3.tongue_xz(p), y0, y1)                            # tongue in the head's groove
     return s
 
 
@@ -54,7 +59,7 @@ def pinion_at(p, d, face):
 
 def checks(p, d):
     z = sg.zoff_v2(p)
-    head = sg.to_trimesh(sg.mount_v2({'head': sg.make_head(p, d)}, p, d)['head'])   # only for the -x side
+    head = sg.mount_v2({'head': sg.make_head(p, d)}, p, d)['head']                   # Head v2, for comparison
     import make_head_v3 as h3
     h3m = h3.make_head_v3(p, d)
     lo, hi = p['fixed_face_y'] + p['gap_min'], p['fixed_face_y'] + d['g_max']
@@ -73,6 +78,13 @@ def checks(p, d):
                ov((mk(p, d, f) ^ strip).translate((0, 0, z + 0.4)), h3m) for f in faces]
         print(f"  rack side of slider {name} lifted 0.4 mm: min overlap {min(hit):.3f} mm^3 "
               f"({'held by the pinion' if min(hit) > 0 else 'nothing holds it down'})")
+    # tongue: if the dovetail's thin upper lip bends open (cut away above the groove), does anything still hold?
+    lip = sg.box(3.0, -10, z + h3.TONGUE_Z[1] + h3.GROOVE_CLEAR + 0.3, 11, 80, z + 20)
+    h3cut, h2cut = h3m - lip, head - lip
+    t3 = min(ov(sl(f, dz=0.5), h3cut) for f in faces)
+    t2 = min(ov(sg.make_slider(p, d, f).translate((0, 0, z + 0.5)), h2cut) for f in faces)
+    print(f"  dovetail lip bent open, slider lifted 0.5 mm: v2 overlap {t2:.3f}, v3 {t3:.3f} mm^3 "
+          f"(v3 > 0 = the tongue still holds it)")
     side = min(ov(sl(f, dx=-0.6), pn(f)) for f in faces)
     sidep = min(ov(sl(f, dx=+0.6), h3m) for f in faces)
     print(f"  pushed 0.6 mm sideways: -x into pinion min {side:.3f}, +x into dovetail wall min {sidep:.3f} mm^3 (>0 = held)")
