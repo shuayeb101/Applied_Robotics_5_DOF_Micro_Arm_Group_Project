@@ -1,5 +1,7 @@
 # Swing support track (`SwingTrack_v1`)
 
+> **Superseded (9 Dec 2026) by [`../twist_lock/`](../twist_lock/README.md):** `SwingTrack_v2_twistlock` + `Swing_v4_counterweight_twistlock`. v1 stops the Swing tipping down but not the far side lifting up (up to ~390 g pull on the horn screw with the arm folded over the back). v1's STL is now in `old_data/other_designs/superseded_parts/`.
+
 **Problem.** In D6 the whole arm is carried by the base servo. The arm, the Swing, the counterweight and the coins (about 150 g) hang on the SG90 horn and its small output shaft, which runs in a plastic bushing. When the arm reaches out or moves fast, the tipping moment (several kg·mm) bends that shaft. The Swing rocks, the horn works loose and the Swing comes off. The counterweight reduces the moment but can't remove it: it changes with every pose.
 
 **Change.** A ring fixed to the wide foot, directly under the rim of the Swing disc, so the Swing bears on the **base** and the servo only has to **turn** it.

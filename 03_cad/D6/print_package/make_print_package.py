@@ -28,8 +28,8 @@ STD = "PLA, 0.2 mm layers, 3 perimeters, 20 % infill"
 PARTS = [
     ("01", "Foot_v2_wide", NEW, None, STD + ", brim",
      "Needs a bed of at least 180 x 180 mm. Plate down, no supports. Brim recommended (thin 180 mm disc can lift at the edge). Check it lies flat after printing."),
-    ("02", "Swing_v3_counterweight_hornlock", NEW, None, STD + ", supports from build plate only",
-     "Coin pocket on the bed; supports needed under the swing disc and the boom (the pocket hangs 14.5 mm below the disc). v3: the horn recess (+ shape, 1.8 mm deep) is on the disc underside. Add a support blocker over it, or pick every bit of support out of it, so the horn sits fully home."),
+    ("02", "Swing_v4_counterweight_twistlock", NEW, None, STD + ", supports from build plate only",
+     "Coin pocket on the bed; supports needed under the swing disc, the boom and the 4 twist-lock hooks under the disc rim (the pocket hangs 14.5 mm below the disc). The horn recess (+ shape, 1.8 mm deep) is on the disc underside: add a support blocker over it, or pick every bit of support out of it, so the horn sits fully home. Clean the top face of each hook tooth (it runs under the track lip with 0.3 mm clearance)."),
     ("03", "Swing_v2_counterweight_lid", NEW, None, STD, "Flat, no supports."),
     ("04", "ArmSpring", BASE, None, STD, "Supplied part, unchanged (link 1). Let the slicer auto-repair: the supplied file has a few non-manifold edges."),
     ("05", "Arm", BASE, None, STD, "Supplied part, unchanged (link 2). Let the slicer auto-repair (non-manifold edges in the supplied file)."),
@@ -43,8 +43,8 @@ PARTS = [
      "Already rotated so the jaw face is on the bed. No supports."),
     ("11", "GripperSpannerPinion_v3", NEW, None, "PLA, 0.12 mm layers, 100 % infill",
      "Flat. Print this first and test it on an SG90 spline. v3 uses the supplied GripperGear's 12-point spline socket (4.2 mm root / 5.6 mm tips); the v2 round 4.7 mm bore did not fit."),
-    ("12", "SwingTrack_v1", NEW, ("x", 180), STD + ", 4 perimeters",
-     "Flipped: ring top (the face the Swing rides on) flat on the bed, legs up, no supports. Keep that face clean and flat; it carries the Swing."),
+    ("12", "SwingTrack_v2_twistlock", NEW, ("x", 180), STD + ", 4 perimeters",
+     "Flipped: lip top (the face the Swing rides on) flat on the bed, legs up, no supports. Keep that face and the lip underside clean; the hooks run under the lip with 0.3 mm clearance."),
 ]
 
 

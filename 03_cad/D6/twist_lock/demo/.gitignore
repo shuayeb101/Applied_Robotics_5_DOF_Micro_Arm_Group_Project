@@ -1,0 +1,6 @@
+parts/
+inset/
+shots/
+frames.json
+node_modules/
+package-lock.json

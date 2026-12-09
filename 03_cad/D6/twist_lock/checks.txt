@@ -1,0 +1,12 @@
+wrote SwingTrack_v2_twistlock.stl, Swing_v4_counterweight_twistlock.stl
+  track: lip z 30.0..31.6 r 14.0..19.5, band r 14.0..17.3 z 27.0..30.0, 9.3 g solid, watertight True
+  swing v4: 20.8 g solid (+0.7 g), watertight True
+  notches (foot frame, deg): [(294, 326), (214, 246), (54, 86), (94, 126)]
+  track vs Foot_v2_wide 0.000 mm^3, vs base SG90 0.000 mm^3
+  hooks vs foot / SG90 (full turn, 15 deg): 0.000 mm^3
+  Swing v4 vs track, full turn (5 deg): 0.000 mm^3
+  hooks vs link 1 (shoulder -10..180): 0.0 link-1 points inside a hook
+  drop-in at yaw -90 (assembly end): worst overlap 0.000 mm^3  (0 = goes in)
+  drop-in at yaw 0 (home): worst overlap 72.6 mm^3  (>0 = blocked)
+  lift 1 mm, yaw -70..90: min overlap 19.4 mm^3 (>0 = locked)
+  tooth under the lip over the working range: front >= 25 deg, back >= 25 deg (each hook 25 deg)

@@ -44,7 +44,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "sim_model"))
 import arm_model as am  # noqa: E402
 
-OUT = HERE.parent / "stl" / "SwingTrack_v1.stl"
+# v1 is superseded by twist_lock/SwingTrack_v2_twistlock; its STL is kept in old_data
+OUT = HERE.parents[2] / "old_data" / "other_designs" / "superseded_parts" / "SwingTrack_v1.stl"
 
 R_IN, R_OUT = 14.0, 19.0       # ring radii (inside the Swing disc, r 20)
 TRACK_GAP = 0.3                # ring top below the Swing_v3 disc underside

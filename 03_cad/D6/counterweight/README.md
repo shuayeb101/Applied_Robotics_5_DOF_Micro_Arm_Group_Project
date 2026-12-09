@@ -1,12 +1,12 @@
 # Swing counterweight (CAD change proposal)
 
-> **Current part: `Swing_v3_counterweight_hornlock.stl` (9 Dec 2026).** On the build the counterweight Swing **came off the base servo**. v2 just sits on the horn: the Ø6 hub pocket under the disc is closed on top by the shoulder-bay floor, so the horn screw is hidden under the Swing, and nothing ties the Swing to the horn. The counterweight's moment (≈ 57 g at 52 mm) and the higher base inertia then lever it off.
+> **Print `Swing_v4_counterweight_twistlock.stl` (v3 + twist-lock hooks, see [`../twist_lock/`](../twist_lock/README.md)).** v3 below is its source. **v3 (`Swing_v3_counterweight_hornlock.stl`, 9 Dec 2026):** On the build the counterweight Swing **came off the base servo**. v2 just sits on the horn: the Ø6 hub pocket under the disc is closed on top by the shoulder-bay floor, so the horn screw is hidden under the Swing, and nothing ties the Swing to the horn. The counterweight's moment (≈ 57 g at 52 mm) and the higher base inertia then lever it off.
 >
 > v3 (`make_swing_v3_hornlock.py`) is v2 with: (1) the disc thickened **1.8 mm downward** with a **+ horn recess** in it, so the horn keys in and its top stays at the old disc underside (Swing height, shoulder axis and every D6 dimension unchanged); (2) the horn fixed to the Swing with **2 × M2 × 6 self-tapping screws from below**; (3) a **Ø5 screwdriver hole** through the bay floor so the SG90 horn screw goes into the spline after the Swing is on; (4) the hub pocket opened from Ø6.0 to Ø7.9 (flaw log: the 6.0 seat was too small). `spanner_build/fit_check.py` passes with v3. Clearance under the disc extension: 1.9 mm to the top of the base servo's gear boss (the same level as the horn arms) and 12.7 mm to the wide Foot. v2 is kept in `old_data/other_designs/superseded_parts/` as v3's source.
 >
 > ![Swing v3 horn lock](swing_v3_hornlock.png)
 >
-> **The real fix for the load is [`SwingTrack_v1`](../swing_track/README.md)**: a ring on the base under the disc rim, so the base carries the arm and the base servo only turns it. The horn lock keeps the Swing tied to the horn so it can't lift on the far side.
+> **The real fix for the load is the track under the disc rim, now [`SwingTrack_v2_twistlock`](../twist_lock/README.md) (v1 in `../swing_track/`)**: a ring on the base under the disc rim, so the base carries the arm and the base servo only turns it. The horn lock keeps the Swing tied to the horn so it can't lift on the far side.
 >
 > **Fitting v3:** (a) push the horn into the recess, drill Ø1.5 pilots ~5 mm deep through two opposite arm holes, open those horn holes to Ø2.0, and screw the horn on from below; (b) base servo to neutral, lower Swing + horn onto the spline, front arrow forward; (c) drive the SG90 horn screw into the spline down through the Ø5 hole in the bay floor; (d) then fit the shoulder servo. Clear any support out of the recess first.
 

@@ -9,7 +9,7 @@ Older designs (the original supplied arm, D0–D5, mini claw, superseded parts) 
 | # | Part | Status |
 | --- | --- | --- |
 | 1 | `Foot_v2_wide.stl` | new (wide base around the supplied foot) |
-| 2 | `Swing_v3_counterweight_hornlock.stl` | new (supplied swing + counterweight pocket + horn lock so it can't come off the base servo, 9 Dec 2026) |
+| 2 | `Swing_v4_counterweight_twistlock.stl` | new (supplied swing + counterweight pocket + horn lock + 4 twist-lock hooks, 9 Dec 2026). `Swing_v3_counterweight_hornlock.stl` is kept here as its source and for the sim model: don't print it |
 | 3 | `Swing_v2_counterweight_lid.stl` | new |
 | 4 | `ArmSpring.stl` | supplied, unchanged (link 1) |
 | 5 | `Arm.stl` | supplied, unchanged (link 2) |
@@ -19,7 +19,7 @@ Older designs (the original supplied arm, D0–D5, mini claw, superseded parts) 
 | 9 | `GripperSpannerSlider_v2.stl` | new |
 | 10 | `GripperSpannerJaw_v2.stl` | new |
 | 11 | `GripperSpannerPinion_v3.stl` | new (fits the SG90 spline) |
-| 12 | `SwingTrack_v1.stl` | new (9 Dec 2026): ring under the Swing disc that carries the arm on the base instead of on the base servo |
+| 12 | `SwingTrack_v2_twistlock.stl` | new (9 Dec 2026): ring under the Swing disc that carries the arm on the base, with a notched lip the Swing's hooks lock under so it can't lift off |
 
 Plus 7 × UK 2p coins (or about 50 g of filler) in the counterweight pocket, 5 × SG90 with their horns and screws, and 2 × M2 × 6 self-tapping screws to fix the base horn to the Swing.
 
@@ -35,9 +35,10 @@ The same 12 parts, already in print orientation with settings, are in [`print_pa
 | [`wide_base/`](wide_base/README.md) | Wide base generator and preview |
 | [`print_package/`](print_package/) | Print zip and the script that makes it |
 | [`assembly/`](assembly/) | Whole D6 arm in a straight pose (`D6_assembly_straight.stl`, built by `build_assembly.py`). The CAD link lengths in `07_kinematics/cad_link_dimensions.md` come from it |
-| [`swing_track/`](swing_track/README.md) | Swing support track: generator, checks, sections |
+| [`swing_track/`](swing_track/README.md) | Swing support track v1 (superseded by `twist_lock/`; v2 reuses its legs) |
+| [`twist_lock/`](twist_lock/README.md) | Twist lock (track v2 + Swing v4): generator, checks, fitting steps, demo video `twist_lock_demo.mp4` |
 | `sim_model/` | `arm_model.py`: the arm model used by every check and simulation (also used by the old D0–D6 comparison) |
-| `stl/` | The 11 print files above |
+| `stl/` | The 12 print files above, plus `Swing_v3_counterweight_hornlock.stl` (source of v4, not printed) |
 
 ## Re-running the checks
 
