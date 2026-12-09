@@ -28,8 +28,8 @@ STD = "PLA, 0.2 mm layers, 3 perimeters, 20 % infill"
 PARTS = [
     ("01", "Foot_v2_wide", NEW, None, STD + ", brim",
      "Needs a bed of at least 180 x 180 mm. Plate down, no supports. Brim recommended (thin 180 mm disc can lift at the edge). Check it lies flat after printing."),
-    ("02", "Swing_v2_counterweight", NEW, None, STD + ", supports from build plate only",
-     "Coin pocket on the bed; supports needed under the swing disc and the boom (the pocket hangs 14.5 mm below the disc)."),
+    ("02", "Swing_v3_counterweight_hornlock", NEW, None, STD + ", supports from build plate only",
+     "Coin pocket on the bed; supports needed under the swing disc and the boom (the pocket hangs 14.5 mm below the disc). v3: the horn recess (+ shape, 1.8 mm deep) is on the disc underside. Add a support blocker over it, or pick every bit of support out of it, so the horn sits fully home."),
     ("03", "Swing_v2_counterweight_lid", NEW, None, STD, "Flat, no supports."),
     ("04", "ArmSpring", BASE, None, STD, "Supplied part, unchanged (link 1). Let the slicer auto-repair: the supplied file has a few non-manifold edges."),
     ("05", "Arm", BASE, None, STD, "Supplied part, unchanged (link 2). Let the slicer auto-repair (non-manifold edges in the supplied file)."),

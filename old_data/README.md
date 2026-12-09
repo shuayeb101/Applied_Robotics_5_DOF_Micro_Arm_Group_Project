@@ -11,6 +11,7 @@ Everything here is kept for traceability and for the report: the brief asks you 
 | [`other_designs/mini_claw/`](other_designs/mini_claw/README.md) | Mini geared claw gripper concept (C6, used in D2/D3) | Not chosen |
 | [`other_designs/superseded_parts/spanner_gripper_v1/`](other_designs/superseded_parts/spanner_gripper_v1/README.md) | Spanner gripper v1 | Does not fit the real SG90. Replaced by v2. |
 | [`other_designs/superseded_parts/GripperSpannerPinion_v2.stl`](other_designs/superseded_parts/) | Spanner pinion v2 | Plain bore doesn't grip the SG90 spline. Replaced by v3 for printing. The D6 simulation still uses its geometry (same teeth). |
+| [`other_designs/superseded_parts/Swing_v2_counterweight.stl`](other_designs/superseded_parts/) | Counterweight Swing v2 | Came off the base servo (no horn lock). Replaced by `Swing_v3_counterweight_hornlock` on 9 Dec 2026. Still the source geometry for v3's generator. |
 | [`other_designs/stabiliser_for_original_design/`](other_designs/stabiliser_for_original_design/stabiliser_design.md) | Base plate, Swing horn recess, gripper lock key (9 Dec 2026) | **Made for the original Foot, Swing and rack-and-pinion gripper by mistake, not for D6.** Does not apply to the build. |
 
 Paths written inside these old files (BOM CSVs, READMEs) were updated to the new layout where they point at files that moved.

@@ -109,7 +109,7 @@ def build():
     parts = {}
     parts['Foot_v2_wide'] = load('Foot_v2_wide.stl', NEW)
     parts['Servo_Base'] = place(sg90(), np.eye(3), (0, 0, 3.3))
-    parts['Swing_v2_counterweight'] = place(load('Swing_v2_counterweight.stl', NEW), np.eye(3), (0, 0, SWING_Z))
+    parts['Swing_v3_counterweight_hornlock'] = place(load('Swing_v3_counterweight_hornlock.stl', NEW), np.eye(3), (0, 0, SWING_Z))
     parts['Swing_v2_counterweight_lid'] = place(load('Swing_v2_counterweight_lid.stl', NEW), np.eye(3), (0, 0, SWING_Z + 2.5))
     parts['Servo_Swing'] = place(sg90(), R_SHAFT_Y, (0, -11.2, SHOULDER0_Z))
     parts['ArmSpring'] = place(load('ArmSpring.stl'), np.eye(3), (X_ARMSPRING, 0, LINK_Z))

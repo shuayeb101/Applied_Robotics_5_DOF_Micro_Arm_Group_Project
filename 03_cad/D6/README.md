@@ -9,7 +9,7 @@ Older designs (the original supplied arm, D0–D5, mini claw, superseded parts) 
 | # | Part | Status |
 | --- | --- | --- |
 | 1 | `Foot_v2_wide.stl` | new (wide base around the supplied foot) |
-| 2 | `Swing_v2_counterweight.stl` | new (supplied swing + counterweight pocket) |
+| 2 | `Swing_v3_counterweight_hornlock.stl` | new (supplied swing + counterweight pocket + horn lock so it can't come off the base servo, 9 Dec 2026) |
 | 3 | `Swing_v2_counterweight_lid.stl` | new |
 | 4 | `ArmSpring.stl` | supplied, unchanged (link 1) |
 | 5 | `Arm.stl` | supplied, unchanged (link 2) |
@@ -20,7 +20,7 @@ Older designs (the original supplied arm, D0–D5, mini claw, superseded parts) 
 | 10 | `GripperSpannerJaw_v2.stl` | new |
 | 11 | `GripperSpannerPinion_v3.stl` | new (fits the SG90 spline) |
 
-Plus 7 × UK 2p coins (or about 50 g of filler) in the counterweight pocket, 5 × SG90 with their horns and screws.
+Plus 7 × UK 2p coins (or about 50 g of filler) in the counterweight pocket, 5 × SG90 with their horns and screws, and 2 × M2 × 6 self-tapping screws to fix the base horn to the Swing.
 
 The same 11 parts, already in print orientation with settings, are in [`print_package/D6_print_files.zip`](print_package/) (`PRINT_SHEET.txt` inside).
 

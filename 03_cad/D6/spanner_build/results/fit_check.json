@@ -13,7 +13,7 @@
   },
   {
    "servo": "servo_shoulder",
-   "part": "Swing_v2_counterweight",
+   "part": "Swing_v3_counterweight_hornlock",
    "status": "modified",
    "depth_mm": 0.0,
    "result": "clear"
@@ -26,22 +26,8 @@
    "result": "clear"
   },
   {
-   "servo": "servo_shoulder",
-   "part": "ArmSpring",
-   "status": "original",
-   "depth_mm": 0.0,
-   "result": "clear"
-  },
-  {
    "servo": "servo_elbow",
    "part": "ArmSpring",
-   "status": "original",
-   "depth_mm": 0.0,
-   "result": "clear"
-  },
-  {
-   "servo": "servo_elbow",
-   "part": "Arm",
    "status": "original",
    "depth_mm": 0.0,
    "result": "clear"
@@ -126,7 +112,7 @@
   },
   {
    "step": 3,
-   "part": "Swing_v2_counterweight -> base spline",
+   "part": "Swing_v3_counterweight_hornlock -> base spline",
    "how": "lowered onto the horn",
    "worst_mm": 0.0,
    "blocked_by": "",

@@ -15,12 +15,12 @@ Every objective that applies to the mechanical design, from the brief (CT6056 ca
 | # | Objective (source) | Result | Evidence |
 | --- | --- | --- | --- |
 | G1 | Wider, more stable base (group) | **Met.** Tipping edge ~39 → ~90 mm; stable in 100 % of collision-free poses, front and back; worst margin +37 mm | `simulate_build.py`, D6 STAB |
-| G2 | Spanner gripper + counterweight is the build (group) | **Met.** D6 = spanner v2 + `Swing_v2_counterweight` + `Foot_v2_wide` | this folder |
+| G2 | Spanner gripper + counterweight is the build (group) | **Met.** D6 = spanner v2 + `Swing_v3_counterweight_hornlock` (counterweight + horn lock, 9 Dec 2026) + `Foot_v2_wide` | this folder |
 | G3 | All servos fit; size taken from the supplied slots (group) | **Met.** 5/5 SG90s, 0.00 mm overlap; model checked against all 5 slots and 2 datasheets | `fit_check.py` FIT |
 | G4 | Assembled step by step by hand (group) | **Met.** 10 moves, 8 screw accesses clear; lid reachable with the arm fitted | `fit_check.py` ASSY |
 | G5 | Room for the wires (group) | **Met.** No new material in any wire path; base wire lane under 3 clips; swing ≥ 12 mm above it; counterweight 45 mm from the arm bundle | `fit_check.py` WIRE |
 | G6 | Uses the supplied servo horns and screws (group) | **Met.** Horns under the swing and on the fork outer faces as supplied; supplied tab screws fix the spanner head (counterbored) | spanner README §4 |
-| B1 | Build on the supplied resources; keep them traceable (brief, files) | **Met.** Supplied parts untouched in `00_baseline/`; Foot and Swing keep 0.00 mm³ of original material removed; links, ArmFront, FrontPlate unchanged | ASM-3, ASM-5 |
+| B1 | Build on the supplied resources; keep them traceable (brief, files) | **Met.** Supplied parts untouched in `00_baseline/`; Foot and Swing keep 0.00 mm³ of original material removed (except the v3 horn lock, which opens the Swing hub pocket Ø6 → Ø7.9 and adds a Ø5 screwdriver hole: 135 mm³, on purpose); links, ArmFront, FrontPlate unchanged | ASM-3, ASM-5 |
 | B2 | Assemble progressively, check free movement and self-collision at every joint (Task 2.6) | **Design: met.** Range test of every joint from HOME; 34,447-pose collision sweep | D6 video, `full_designs` COL |
 | B3 | Cables: bend radius, strain relief, full range without pulling a connector (Task 2.7) | **Design: met.** The base wire doesn't twist (the base servo is static) and is held in a lane. The arm bundle turns with the swing. Leave a ~60 mm slack loop for ±90°. **Build:** check after routing | `fit_check.py` WIRE |
 | B4 | Material and print strategy: orientation, supports, print time (Task 2.3) | **Met.** All new parts are watertight and print without supports except the counterweight pocket (documented). Min wall 0.85 mm at the head's screw seat, ≥ 1 mm elsewhere (gear teeth, grip serrations and the tip of the 30° dovetail lip excepted). ~106 cm³ printed | printability check, part READMEs |
@@ -92,7 +92,7 @@ Two things this changed compared with earlier versions:
 | 1 | Base SG90 into the `Foot_v2_wide` cradle | lowered in from above | clear |
 | 2 | Base tab screws (supplied), 2× | screwdriver from above | clear |
 | – | Push the base wire out of the open +x end of the cradle and under the 3 clips. Leave a little slack before the first clip | – | lane clear |
-| 3 | Fit a horn (supplied) under the swing disc. Set the base servo to neutral and lower `Swing_v2_counterweight` onto the spline, arm direction on the FRONT arrow | lowered from above | clear; 8.7 mm to the foot over a full turn |
+| 3 | **Swing horn lock (v3):** push a supplied horn (double-arm or cross) into the + recess under `Swing_v3_counterweight_hornlock` and fix it with 2 × M2 × 6 self-tapping screws from below, through two horn arm holes into the disc (drill Ø1.5 pilots through the horn holes as a template; open the horn holes to Ø2.0). Set the base servo to neutral, lower the Swing + horn onto the spline, arm direction on the FRONT arrow, then drive the SG90 horn screw into the spline **down through the Ø5 hole in the bay floor** (before step 4) | lowered from above | clear; 8.7 mm to the foot over a full turn |
 | 4 | Shoulder SG90 into the swing bay, then its 2 tab screws | lowered in from above; screws along the shaft | clear |
 | 5 | 7 × 2p coins (felt shim) into the pocket, lid on, M3 lid screw | from above | clear, and still reachable with the whole arm fitted |
 | – | ArmSpring, elbow SG90, Arm, wrist SG90, ArmFront as in the supplied build (horns on the forks' outer faces) | – | supplied parts, unchanged |
@@ -164,7 +164,7 @@ The BOM is in `../../../old_data/other_designs/full_designs_D0-D6_comparison/ass
 | Part | File | Print |
 | --- | --- | --- |
 | Foot (wide) | `03_cad/D6/stl/Foot_v2_wide.stl` | flat, no supports, brim, ≥ 180 mm bed |
-| Swing + counterweight pocket, lid | `03_cad/D6/stl/Swing_v2_counterweight*.stl` | see `../counterweight/README.md` |
+| Swing + counterweight pocket + horn lock, lid | `03_cad/D6/stl/Swing_v3_counterweight_hornlock.stl`, `Swing_v2_counterweight_lid.stl`; 2 × M2 × 6 self-tapping screws (horn to swing) | see `../counterweight/README.md` |
 | ArmSpring, Arm, ArmFront, FrontPlate | `old_data/original_design/3d_models/` | supplied; repair the 3 non-closed STLs in the slicer (log in `flaw_log.csv`) |
 | Spanner head, slider, jaw, pinion **v2** | `03_cad/D6/stl/GripperSpanner*_v2.stl` | see `../spanner_gripper/README.md` §4. **Not v1** |
 | 5 × SG90 with their horns and screws | supplied | horns: base (under the swing), shoulder, elbow, wrist (on the fork outer faces) |

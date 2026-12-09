@@ -84,7 +84,9 @@ def build():
 if __name__ == "__main__":
     swing, part, lid = build()
     OUT.mkdir(parents=True, exist_ok=True)
-    part.export(OUT / "Swing_v2_counterweight.stl")
+    # v2 is superseded by Swing_v3_counterweight_hornlock (make_swing_v3_hornlock.py),
+    # which is built from this file: keep it in old_data
+    part.export(ROOT / "old_data" / "other_designs" / "superseded_parts" / "Swing_v2_counterweight.stl")
     lid.export(OUT / "Swing_v2_counterweight_lid.stl")
     for n, m in [("Swing (baseline)", swing), ("Swing_v2_counterweight", part), ("lid", lid)]:
         print(f"{n:24s} watertight={m.is_watertight} vol={m.volume:7.0f} mm^3 "

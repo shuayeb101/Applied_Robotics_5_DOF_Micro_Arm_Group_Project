@@ -52,7 +52,7 @@ def main():
 
     # 1 foot + base servo + swing, side section through the yaw axis
     items = [(P["Foot_v2_wide"].mesh, I, "modified", ""), (fc.SERVO, Tb, "servo", ""),
-             (P["Swing_v2_counterweight"].mesh, Tsw, "modified", ""),
+             (P["Swing_v3_counterweight_hornlock"].mesh, Tsw, "modified", ""),
              (P["Swing_v2_counterweight_lid"].mesh, Tsw, "new", ""),
              (P["coins_7x2p"].mesh, Tsw, "hardware", ""), (fc.SERVO, Tsw @ Ts, "servo", "")]
     draw(axs[0, 0], items, (0, 0, 0), (0, 1, 0), (0, 2),
@@ -92,7 +92,7 @@ def main():
                  "clips to the plate edge", fontsize=9.5)
 
     # 4 swing + shoulder servo section across the bay
-    items = [(P["Swing_v2_counterweight"].mesh, I, "modified", ""), (fc.SERVO, Ts, "servo", ""),
+    items = [(P["Swing_v3_counterweight_hornlock"].mesh, I, "modified", ""), (fc.SERVO, Ts, "servo", ""),
              (P["ArmSpring"].mesh, am.link_transforms((0, 90, -70, -80))["link1"]
               @ np.linalg.inv(am.link_transforms((0, 90, -70, -80))["swing"]), "original", "")]
     draw(axs[1, 0], items, (-5, 0, 0), (1, 0, 0), (1, 2),

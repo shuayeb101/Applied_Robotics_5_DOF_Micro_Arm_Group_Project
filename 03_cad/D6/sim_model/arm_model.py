@@ -312,8 +312,8 @@ GRIPPERS = {"original": gripper_original, "spanner": gripper_spanner,
 def swing_parts(counterweight: bool):
     if not counterweight:
         return [Part("Swing", "swing", load(f"{BASE}/Swing.stl"), f"{BASE}/Swing.stl")]
-    sw = Part("Swing_v2_counterweight", "swing", load(f"{NEW}/Swing_v2_counterweight.stl"),
-              f"{NEW}/Swing_v2_counterweight.stl", status="modified")
+    sw = Part("Swing_v3_counterweight_hornlock", "swing", load(f"{NEW}/Swing_v3_counterweight_hornlock.stl"),
+              f"{NEW}/Swing_v3_counterweight_hornlock.stl", status="modified")
     lid = Part("Swing_v2_counterweight_lid", "swing",
                load(f"{NEW}/Swing_v2_counterweight_lid.stl", tr(0, 0, 2.5)),   # lid on the pocket rim
                f"{NEW}/Swing_v2_counterweight_lid.stl", status="new", extra_mass=0.5)

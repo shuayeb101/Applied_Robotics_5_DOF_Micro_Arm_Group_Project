@@ -108,10 +108,10 @@ def main():
     d = sg.derived(p)
     z = sg.zoff_v2(p)
     head = trimesh.load(f"{STL}/GripperSpannerHead_v2.stl")
-    pin = trimesh.load(f"{STL}/GripperSpannerPinion_v2.stl")
+    pin = trimesh.load(f"{STL}/GripperSpannerPinion_v3.stl")
     sl = trimesh.load(f"{STL}/GripperSpannerSlider_v2.stl")
     jaw = trimesh.load(f"{STL}/GripperSpannerJaw_v2.stl")
-    fp = trimesh.load(f"{am.BASE}/FrontPlate.stl")
+    fp = trimesh.load(f"{am.NEW}/FrontPlate.stl")
     Tfp = am.tr(0, 0, -2.0)
     Tsv = am.frame_from_axes((-10, 22.85, 0.0), (0, 1, 0), (0, 0, 1))
     ax = fig.add_subplot(gs[:, 1])
@@ -146,7 +146,7 @@ def main():
                  loc="left", fontsize=11, weight="bold")
 
     # ---------------- E. counterweight swing section
-    sw = trimesh.load(f"{STL}/Swing_v2_counterweight.stl")
+    sw = trimesh.load(f"{STL}/Swing_v3_counterweight_hornlock.stl")
     lid = trimesh.load(f"{STL}/Swing_v2_counterweight_lid.stl")
     ax = fig.add_subplot(gs[0, 2])
     outline(ax, sw, (0, 0, 0), (0, 1, 0), (0, 2), NEW)
@@ -163,7 +163,7 @@ def main():
     ax.set_xlim(-100, 30)
     ax.set_ylim(-30, 40)
     ax.axis("off")
-    ax.set_title("D  Swing_v2_counterweight: section y = 0 (mm, z = 0 at the disc underside)",
+    ax.set_title("D  Swing_v3 (horn lock): section y = 0 (mm, z = 0 at the disc underside)",
                  loc="left", fontsize=11, weight="bold")
 
     # ---------------- F. stack heights

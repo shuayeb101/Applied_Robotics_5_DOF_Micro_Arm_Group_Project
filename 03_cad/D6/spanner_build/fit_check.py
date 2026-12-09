@@ -246,24 +246,24 @@ def test_assembly():
         dep, w = screw_access((x, 0, 19.2 + 2.5), (0, 0, 1), [("Foot_v2_wide", foot, I)])
         rec(2, f"base tab screw at x={x}", "screwdriver from above", dep, w)
     # 3. swing (with counterweight, lid off) lowered onto the base spline
-    sw = P["Swing_v2_counterweight"].mesh
+    sw = P["Swing_v3_counterweight_hornlock"].mesh
     Tsw = am.tr(0, 0, am.SWING_Z)
     dep, w = sweep(sw, Tsw, [("Foot_v2_wide", foot, I), ("base SG90", SERVO, Tb)], (0, 0, 1))
-    rec(3, "Swing_v2_counterweight -> base spline", "lowered onto the horn", dep, w)
+    rec(3, "Swing_v3_counterweight_hornlock -> base spline", "lowered onto the horn", dep, w)
     # 4. shoulder servo into the swing bay (open top)
     Ts, _ = servo_T("servo_shoulder")
-    dep, w = sweep(SERVO, Ts, [("Swing_v2_counterweight", sw, I)], (0, 0, 1))
+    dep, w = sweep(SERVO, Ts, [("Swing_v3_counterweight_hornlock", sw, I)], (0, 0, 1))
     rec(4, "shoulder SG90 -> swing bay", "lowered in from above", dep, w)
     for x in (-19.0, 8.0):
         dep, w = screw_access((x, 4.7 + 2.5, am.SHOULDER_Z), (0, 1, 0),
-                              [("Swing_v2_counterweight", sw, I)])
+                              [("Swing_v3_counterweight_hornlock", sw, I)])
         rec(4, f"shoulder tab screw at x={x}", "screwdriver along the shaft axis (+y)", dep, w)
     # 5. coins and lid
     coins = P["coins_7x2p"].mesh
-    dep, w = sweep(coins, I, [("Swing_v2_counterweight", sw, I)], (0, 0, 1))
+    dep, w = sweep(coins, I, [("Swing_v3_counterweight_hornlock", sw, I)], (0, 0, 1))
     rec(5, "7 x 2p coins -> pocket", "dropped in from above", dep, w)
     lid = P["Swing_v2_counterweight_lid"].mesh
-    dep, w = sweep(lid, I, [("Swing_v2_counterweight", sw, I), ("coins", coins, I)], (0, 0, 1))
+    dep, w = sweep(lid, I, [("Swing_v3_counterweight_hornlock", sw, I), ("coins", coins, I)], (0, 0, 1))
     rec(5, "counterweight lid", "placed from above", dep, w)
     # 5b. lid screw (M3, at x = -30 on the boom) reachable with the WHOLE arm fitted, at HOME:
     #     the coins can be changed without taking the arm apart
@@ -316,7 +316,7 @@ def test_assembly():
 
 
 # ------------------------------------------------------------------ WIRE
-ORIGINAL_OF = {"Foot_v2_wide": "Foot", "Swing_v2_counterweight": "Swing"}
+ORIGINAL_OF = {"Foot_v2_wide": "Foot", "Swing_v3_counterweight_hornlock": "Swing"}
 
 
 def new_material(p):
@@ -416,7 +416,7 @@ def test_wires():
     for p in swing_parts:
         if p.name.startswith(("Swing_v2", "coins")) or "lid" in p.name:
             dep = pen_depth(drop, p.mesh, np.eye(4), np.eye(4))
-            if p.name != "Swing_v2_counterweight" and dep > worst:
+            if p.name != "Swing_v3_counterweight_hornlock" and dep > worst:
                 worst, who = dep, p.name
     cw = trimesh.transform_points(P["coins_7x2p"].mesh.vertices, np.eye(4))
     gap = float(np.min(np.hypot(cw[:, 0] - 13.0, cw[:, 1] + 6.0))) - 7.0
