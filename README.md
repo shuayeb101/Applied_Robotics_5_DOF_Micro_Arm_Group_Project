@@ -19,10 +19,10 @@ Group case study for **CT6056 Applied Robotics** (London Metropolitan University
 
 | Folder | Contents | Gate |
 | --- | --- | --- |
-| `00_baseline/` | Untouched supplied files: brief, starter code, original STLs. **Never edit.** | — |
+| `00_baseline/` | Untouched supplied files: brief and starter code. **Never edit.** (The original STLs moved to `old_data/original_design/`.) | — |
 | `01_management/` | Team charter, Gantt, risk register, contribution matrix, meeting notes | G0 |
 | `02_requirements/` | Requirement list with IDs, system boundary, architecture diagram | G0 |
-| `03_cad/` | Flaw log, CAD changes, new/modified STLs, slicer evidence | G1, G6 |
+| `03_cad/` | Flaw log and the **current design, D6** (`03_cad/D6/`): print STLs, checks, simulations, assembly | G1, G6 |
 | `04_hardware/` | Wiring plan, pin table, power tests, calibration table, assembly photos | G1, G2 |
 | `05_firmware/` | Arduino firmware, code-audit issue log, protocol spec | G3–G6 |
 | `06_host_gui/` | Python GUI (PyQt5 + pyserial) | G3 |
@@ -30,10 +30,12 @@ Group case study for **CT6056 Applied Robotics** (London Metropolitan University
 | `08_tests/` | Test tables and timestamped logs (COM, KIN, SAFE, SPD, GRIP, INT) | G3–G7 |
 | `09_report/` | Report drafts and figures | G7 |
 | `10_submission/` | Final tagged submission package | G7 |
+| `old_data/` | **Old data, not the current design:** original supplied STLs, D0–D6 comparison, mini claw, superseded parts. Don't print from here. | — |
 
 ## Working rules
 
-- Never edit `00_baseline/`. Copy a file into its working folder first, and commit the unchanged copy before changing it, so every change shows in the history.
+- **D6 (`03_cad/D6/`) is the design we build.** Print only from `03_cad/D6/stl/`. Anything in `old_data/` is history, not the build.
+- Never edit `00_baseline/` or `old_data/original_design/`. Copy a file into its working folder first, and commit the unchanged copy before changing it, so every change shows in the history.
 - Commit small and often, with messages that say what changed and why (e.g. `firmware: reject out-of-range S commands instead of clamping`).
 - Changes that affect another subsystem (protocol, pin mapping, calibration values, frames) need agreement from that subsystem's owner. Note the agreement in the commit message or the PR.
 - Tag the release candidate used for final testing and the demo (e.g. `v1.0-rc1`). The submission must match that tag.

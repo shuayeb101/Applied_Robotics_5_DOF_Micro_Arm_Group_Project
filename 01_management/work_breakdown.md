@@ -38,7 +38,7 @@ Each person takes responsibility for their section. This file lists exactly what
 - [ ] Test it: V+ rail voltage at idle and with 1, 3 and 5 servos moving; note any jitter or Nano reset → `04_hardware/power_test.csv`
 - [ ] Connect the servos to channels 0–4 and label each lead
 - [ ] Wiring diagram → `04_hardware/wiring_diagram.png`
-- [ ] Build evidence: photos of each joint, the wiring and the cable routing → `04_hardware/photos/`; any fit problems or reprints → `03_cad/flaw_log.csv`; improved gripper STL → `03_cad/stl/`
+- [ ] Build evidence: photos of each joint, the wiring and the cable routing → `04_hardware/photos/`; any fit problems or reprints → `03_cad/flaw_log.csv`; improved gripper STL → `03_cad/D6/stl/`
 - [ ] Hand the arm to P4 for calibration
 
 ---

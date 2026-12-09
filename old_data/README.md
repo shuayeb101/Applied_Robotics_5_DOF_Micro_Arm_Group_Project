@@ -1,0 +1,16 @@
+# ⚠️ OLD DATA: not the current design
+
+**Do not print, build or simulate from this folder.** The group's design is **D6** (spanner gripper + swing counterweight + wide base), in [`03_cad/D6/`](../03_cad/D6/README.md).
+
+Everything here is kept for traceability and for the report: the brief asks you to show the original design, the concepts you compared, and why you chose D6. Nothing here was deleted. It was moved with `git mv`, so each file's history is still there.
+
+| Folder | What it is | Why it is old |
+| --- | --- | --- |
+| [`original_design/3d_models/`](original_design/3d_models/) | The 11 supplied STLs, unchanged (was `00_baseline/3d_models/`) | Original design (D0). D6 replaces the Foot, Swing and gripper. D6 uses Arm, ArmSpring, ArmFront and FrontPlate unchanged; copies of those four are in `03_cad/D6/stl/`. Some D6 generator scripts still read the original Foot, Swing and GripperGear from here as their source geometry. |
+| [`other_designs/full_designs_D0-D6_comparison/`](other_designs/full_designs_D0-D6_comparison/README.md) | The seven full-arm designs (D0–D6) simulated side by side: comparison tables, assemblies, BOMs, videos | Design-selection evidence. D6 was chosen from it. The shared simulation model it uses is now `03_cad/D6/sim_model/arm_model.py`. |
+| [`other_designs/mini_claw/`](other_designs/mini_claw/README.md) | Mini geared claw gripper concept (C6, used in D2/D3) | Not chosen |
+| [`other_designs/superseded_parts/spanner_gripper_v1/`](other_designs/superseded_parts/spanner_gripper_v1/README.md) | Spanner gripper v1 | Does not fit the real SG90. Replaced by v2. |
+| [`other_designs/superseded_parts/GripperSpannerPinion_v2.stl`](other_designs/superseded_parts/) | Spanner pinion v2 | Plain bore doesn't grip the SG90 spline. Replaced by v3 for printing. The D6 simulation still uses its geometry (same teeth). |
+| [`other_designs/stabiliser_for_original_design/`](other_designs/stabiliser_for_original_design/stabiliser_design.md) | Base plate, Swing horn recess, gripper lock key (9 Dec 2026) | **Made for the original Foot, Swing and rack-and-pinion gripper by mistake, not for D6.** Does not apply to the build. |
+
+Paths written inside these old files (BOM CSVs, READMEs) were updated to the new layout where they point at files that moved.

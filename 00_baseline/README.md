@@ -4,7 +4,7 @@ Unchanged copies of everything supplied for the case study. The brief requires a
 
 - `brief/` — CT6056 Group Case Study brief v3.0 (2026/27)
 - `sample_code/` — starter code: `Arduino Code.cpp` (Nano + PCA9685), `ARM Code.cpp` (STM32, not used — the kit is Arduino), `Micro Arm GUI.py` (PyQt5 GUI)
-- `3d_models/` — the 11 original STL parts
+- The 11 original STL parts were moved to [`old_data/original_design/3d_models/`](../old_data/original_design/3d_models/) (unchanged). The current design is D6, in `03_cad/D6/`.
 
 The starter code is **not safe to run on the assembled arm unchanged**. Audit it first (see `05_firmware/code_audit_issue_log.md`).
 
