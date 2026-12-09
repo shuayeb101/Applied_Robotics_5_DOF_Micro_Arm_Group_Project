@@ -107,7 +107,7 @@ def main():
     p = dict(sg.P)
     d = sg.derived(p)
     z = sg.zoff_v2(p)
-    head = trimesh.load(f"{STL}/GripperSpannerHead_v2.stl")
+    head = trimesh.load(f"{STL}/GripperSpannerHead_v3.stl")
     pin = trimesh.load(f"{STL}/GripperSpannerPinion_v3.stl")
     sl = trimesh.load(f"{STL}/GripperSpannerSlider_v2.stl")
     jaw = trimesh.load(f"{STL}/GripperSpannerJaw_v2.stl")

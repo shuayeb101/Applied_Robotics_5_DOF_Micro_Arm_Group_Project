@@ -15,7 +15,7 @@ Every objective that applies to the mechanical design, from the brief (CT6056 ca
 | # | Objective (source) | Result | Evidence |
 | --- | --- | --- | --- |
 | G1 | Wider, more stable base (group) | **Met.** Tipping edge ~39 → ~90 mm; stable in 100 % of collision-free poses, front and back; worst margin +37 mm | `simulate_build.py`, D6 STAB |
-| G2 | Spanner gripper + counterweight is the build (group) | **Met.** D6 = spanner v2 + `Swing_v4_counterweight_twistlock` (counterweight + horn lock + twist lock, 9 Dec 2026) + `SwingTrack_v2_twistlock` + `Foot_v2_wide` | this folder |
+| G2 | Spanner gripper + counterweight is the build (group) | **Met.** D6 = spanner v2 (Head v3) + `Swing_v4_counterweight_twistlock` (counterweight + horn lock + twist lock, 9 Dec 2026) + `SwingTrack_v2_twistlock` + `Foot_v2_wide` | this folder |
 | G3 | All servos fit; size taken from the supplied slots (group) | **Met.** 5/5 SG90s, 0.00 mm overlap; model checked against all 5 slots and 2 datasheets | `fit_check.py` FIT |
 | G4 | Assembled step by step by hand (group) | **Met.** 10 moves, 8 screw accesses clear; lid reachable with the arm fitted | `fit_check.py` ASSY |
 | G5 | Room for the wires (group) | **Met.** No new material in any wire path; base wire lane under 3 clips; swing ≥ 12 mm above it; counterweight 45 mm from the arm bundle | `fit_check.py` WIRE |
@@ -98,10 +98,11 @@ Two things this changed compared with earlier versions:
 | 5 | 7 × 2p coins (felt shim) into the pocket, lid on, M3 lid screw | from above | clear, and still reachable with the whole arm fitted |
 | – | ArmSpring, elbow SG90, Arm, wrist SG90, ArmFront as in the supplied build (horns on the forks' outer faces) | – | supplied parts, unchanged |
 | 6 | Gripper SG90 through the FrontPlate window into the ArmFront bay, case first | pushed in | clear |
-| 7 | `GripperSpannerHead_v2` over the case onto the tabs. 2 supplied tab screws down the counterbores (head → tab → plate → post) | pushed on; screws along the shaft | clear |
-| 8 | `GripperSpannerSlider_v2` into the dovetail from the open end | slid in | clear |
+| 7 | `GripperSpannerHead_v3` (closed +y end, 9 Dec 2026) over the case onto the tabs. 2 supplied tab screws down the counterbores (head → tab → plate → post) | pushed on; screws along the shaft | clear |
+| 8 | `GripperSpannerSlider_v2` into the dovetail from the **−y end** (the fixed-jaw end; it passes under the fixed jaw). The +y end is closed by the end wall, which stops the slider 1 mm past full open so it can't run off the pinion and fall out | slid in from −y | clear (`spanner_gripper/make_head_v3.py`) |
 | 9 | Servo to CLOSED. Press `GripperSpannerPinion_v3` onto the spline (1 mm jaw gap), then fit the horn screw | pressed on | press fit 0.03 mm |
 | 10 | `GripperSpannerJaw_v2` onto the slider tenon, then its M2 × 8 screw | pushed on | clear |
+| 10b | **Calibrate the gripper limits.** Step the gripper servo from closed toward open in 5° steps. Note the angle where the slider just touches the end wall (the servo buzzes or the jaw stops moving), and set the firmware open limit (`hi[4]` in `micro_arm.ino`, now 150) about 5° short of it. Do the same at closed: stop when the jaws touch (`lo[4]`, now 30). The servo must never push the slider into the wall or the jaws into each other: it stalls and heats | – | – |
 
 **Wiring.** Every servo's wire leaves the case at the shaft end. On the arm links, swing and ArmFront it bends round the same lips as in the supplied build: no new part is in the way. Gather the shoulder, elbow, wrist and gripper wires along the links and let them drop off the swing's **+x (front) end** in a loose loop. That bundle turns with the swing, and the counterweight is always on the opposite side, 45 mm away. The base wire stays flat in its lane, and the lowest swing part passes 12 mm above it.
 
@@ -168,7 +169,7 @@ The BOM is in `../../../old_data/other_designs/full_designs_D0-D6_comparison/ass
 | Swing + counterweight pocket + horn lock + twist-lock hooks, lid | `03_cad/D6/stl/Swing_v4_counterweight_twistlock.stl`, `Swing_v2_counterweight_lid.stl`; 2 × M2 × 6 self-tapping screws (horn to swing, holes at r ≤ 12 mm) | see `../twist_lock/README.md` |
 | Swing track (twist lock) | `03_cad/D6/stl/SwingTrack_v2_twistlock.stl`, glued to the foot with epoxy | flipped (lip on the bed), 4 perimeters, no supports |
 | ArmSpring, Arm, ArmFront, FrontPlate | `old_data/original_design/3d_models/` | supplied; repair the 3 non-closed STLs in the slicer (log in `flaw_log.csv`) |
-| Spanner head, slider, jaw, pinion **v2** | `03_cad/D6/stl/GripperSpanner*_v2.stl` | see `../spanner_gripper/README.md` §4. **Not v1** |
+| Spanner head **v3**, slider and jaw **v2**, pinion **v3** | `03_cad/D6/stl/GripperSpannerHead_v3.stl`, `GripperSpanner{Slider,Jaw}_v2.stl`, `GripperSpannerPinion_v3.stl` | see `../spanner_gripper/README.md` §4. **Not v1**; Head v2 is superseded (open channel end) |
 | 5 × SG90 with their horns and screws | supplied | horns: base (under the swing), shoulder, elbow, wrist (on the fork outer faces) |
 | 7 × UK 2p coins, felt shim, M3 × 10 self-tapper | – | counterweight |
 | M2 × 8 self-tapper | – | jaw to slider |

@@ -1,5 +1,7 @@
 # Spanner-inspired gripper (concept + CAD, v2)
 
+> **Head v3 (9 Dec 2026, print this head):** on the build the moving finger fell off because the **slider slid out of the open +y end of the channel**. In v2 the channel is open at both ends and the slider's front is only 1.0 mm from the end at full open, with the rack ~1.4 teeth past the pinion: any over-travel (pinion on the wrong spline tooth, uncalibrated firmware limits) runs the rack off the pinion and the slider is free. `make_head_v3.py` adds a **2 mm end wall** at the +y end. The slider now stops 1.0 mm (~7° of servo) past full open with the rack still meshed (3.5 mm past the mesh point), and it goes in from the **−y (fixed-jaw) end**. Slider, jaw and pinion v3 are unchanged; Head v2 is in `old_data/other_designs/superseded_parts/`. Then calibrate the gripper limits (`spanner_build/README.md` step 10b). Section: `renders/head_v3_end_wall.png`.
+>
 > **v2 (use this): fits the real SG90 stack.** v1 assumed the servo case stuck out only 2.3 mm past the FrontPlate and put the head's base flat on the plate. On the real arm (measured from the supplied `ArmFront` and `FrontPlate` slots and the SG90 datasheets), the case passes **through** the FrontPlate window and the servo **tabs sit on the plate's front face**. Above them: the case top is at 6.8 mm, the round boss reaches 10.8 mm and the spline about 13.5 mm. So the v1 head base sat where the tabs are, and the v1 pinion was ~8 mm below the spline. v1 can't be assembled.
 >
 > v2 (`GripperSpanner*_v2.stl`, made by `spanner_gripper.py` with no flags) keeps the v1 mechanism exactly and lifts it **8.3 mm**, so the pinion sits on the spline just above the boss. The head stands on a **plinth that rests on the servo tabs**: the case and boss pass through the plinth window, and the plinth is hollowed from underneath with 2.4 mm walls. The two head screws are **counterbored**, so the **supplied SG90 tab screws** (~8 mm) reach through 1.5 mm of head, the 2.5 mm tab and the 2 mm plate into the ArmFront post. You don't need longer screws. Every v2 dimension, assembly step and wire path is checked in `../spanner_build/fit_check.py`. The mechanism sections below (1–3a) are unchanged from v1.
@@ -82,7 +84,7 @@ nominal geometry; they are not a substitute for printed trials.
 
 | File (`03_cad/D6/stl/`) | Qty | Print orientation | Notes |
 | --- | --- | --- | --- |
-| `GripperSpannerHead_v2.stl` | 1 | plinth face (the face that sits on the servo tabs) on the bed | no supports (the plinth pockets bridge ≤ 10 mm); 3 perimeters |
+| `GripperSpannerHead_v3.stl` (v2 + end wall, made by `make_head_v3.py`) | 1 | plinth face (the face that sits on the servo tabs) on the bed | no supports (the plinth pockets bridge ≤ 10 mm); 3 perimeters |
 | `GripperSpannerSlider_v2.stl` | 1 | bottom face on the bed | teeth stand vertical; 100 % infill |
 | `GripperSpannerJaw_v2.stl` | 1 | **jaw face down** (rotate in the slicer) | no supports |
 | `GripperSpannerPinion_v3.stl` (use instead of v2; same gear, spline socket from the supplied `GripperGear`, made by `make_pinion_v3.py`) | 1 | flat | 100 % infill; 0.12 mm layers if you can |

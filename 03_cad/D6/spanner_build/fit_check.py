@@ -283,11 +283,11 @@ def test_assembly():
     dep, w = sweep(SERVO, Tg, [("ArmFront", af, I), ("FrontPlate", fp, I)], shaft)
     rec(6, "gripper SG90 -> FrontPlate window -> ArmFront bay", "pushed in case-first", dep, w)
     # 7. spanner head over the servo case, onto the tabs
-    head = P["GripperSpannerHead_v2"].mesh
+    head = P["GripperSpannerHead_v3"].mesh
     dep, w = sweep(head, I, [("ArmFront", af, I), ("FrontPlate", fp, I), ("gripper SG90", SERVO, Tg)], shaft)
-    rec(7, "GripperSpannerHead_v2 -> onto the servo tabs", "pushed on along the shaft", dep, w)
+    rec(7, "GripperSpannerHead_v3 -> onto the servo tabs", "pushed on along the shaft", dep, w)
     fixed7 = [("ArmFront", af, I), ("FrontPlate", fp, I), ("gripper SG90", SERVO, Tg),
-              ("GripperSpannerHead_v2", head, I)]
+              ("GripperSpannerHead_v3", head, I)]
     for hx, hy in ((-10.0, 3.75), (-10.0, 31.25)):
         top = trimesh.transform_points([(hx, hy, 2.5 + 1.5 + 1.6)], am.FPS_TO_AF)[0]
         dep, w = screw_access(top, shaft, fixed7, r=2.0)
@@ -297,8 +297,8 @@ def test_assembly():
     # 8. slider into the dovetail from the open (high-y) end
     sl = P["GripperSpannerSlider_v2"].mesh
     along = am.FPS_TO_AF[:3, 1]
-    dep, w = sweep(sl, I, fixed7, along, dist=45.0)
-    rec(8, "GripperSpannerSlider_v2 -> dovetail", "slid in from the open end", dep, w)
+    dep, w = sweep(sl, I, fixed7, -along, dist=45.0)     # Head v3: +y end closed, slider enters at -y
+    rec(8, "GripperSpannerSlider_v2 -> dovetail", "slid in from the -y end (Head v3)", dep, w)
     # 9. pinion pressed onto the spline (closed position), then its horn screw
     pin = P["GripperSpannerPinion_v2"].mesh
     fixed9 = fixed7 + [("GripperSpannerSlider_v2", sl, I)]

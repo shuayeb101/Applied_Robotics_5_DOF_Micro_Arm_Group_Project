@@ -55,7 +55,7 @@
   },
   {
    "servo": "servo_gripper",
-   "part": "GripperSpannerHead_v2",
+   "part": "GripperSpannerHead_v3",
    "status": "new",
    "depth_mm": 0.0,
    "result": "clear"
@@ -184,7 +184,7 @@
   },
   {
    "step": 7,
-   "part": "GripperSpannerHead_v2 -> onto the servo tabs",
+   "part": "GripperSpannerHead_v3 -> onto the servo tabs",
    "how": "pushed on along the shaft",
    "worst_mm": 0.0,
    "blocked_by": "",
@@ -212,7 +212,7 @@
   {
    "step": 8,
    "part": "GripperSpannerSlider_v2 -> dovetail",
-   "how": "slid in from the open end",
+   "how": "slid in from the -y end (Head v3)",
    "worst_mm": 0.0,
    "blocked_by": "",
    "result": "OK",

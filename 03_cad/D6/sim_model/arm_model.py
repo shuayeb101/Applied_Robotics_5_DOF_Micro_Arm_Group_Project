@@ -263,7 +263,7 @@ def gripper_spanner(gap=13.5):
     a = FPS_TO_AF
     parts = [Part("FrontPlate", "tool", load(f"{NEW}/FrontPlate.stl", a @ FP_STL_TO_FPS),
                   f"{NEW}/FrontPlate.stl")]
-    for nm, hw in (("GripperSpannerHead_v2", 2 * M2_MASS), ("GripperSpannerSlider_v2", 0),
+    for nm, hw in (("GripperSpannerHead_v3", 2 * M2_MASS), ("GripperSpannerSlider_v2", 0),
                    ("GripperSpannerJaw_v2", M2_MASS), ("GripperSpannerPinion_v2", 0)):
         # The simulation still models the pinion as v2 (same teeth as the printed v3;
         # v3 only changes the bore to a spline socket). v2 is superseded for printing

@@ -103,7 +103,7 @@ def main():
     # 5 gripper stack: section through the shaft axis (tool frame)
     yax = trimesh.transform_points([(-10, 22.85, 0)], am.FPS_TO_AF)[0]
     items = [(P["ArmFront"].mesh, I, "original", ""), (P["FrontPlate"].mesh, I, "original", ""),
-             (fc.SERVO, Tg, "servo", ""), (P["GripperSpannerHead_v2"].mesh, I, "new", ""),
+             (fc.SERVO, Tg, "servo", ""), (P["GripperSpannerHead_v3"].mesh, I, "new", ""),
              (P["GripperSpannerPinion_v2"].mesh, I, "new", ""),
              (P["GripperSpannerSlider_v2"].mesh, I, "new", ""), (P["GripperSpannerJaw_v2"].mesh, I, "new", "")]
     draw(axs[1, 1], items, yax, (0, 1, 0), (0, 2),
