@@ -91,7 +91,7 @@ Two things this changed compared with earlier versions:
 | --- | --- | --- | --- |
 | 1 | Base SG90 into the `Foot_v2_wide` cradle | lowered in from above | clear |
 | 2 | Base tab screws (supplied), 2× | screwdriver from above | clear |
-| 2b | **`SwingTrack_v2_twistlock`** (9 Dec 2026): lower it straight down over the base servo until its legs sit on the foot, straddling the cross arms (they key it). Optional dab of hot glue | lowered from above | 0.00 mm³ with foot, servo and Swing over a full turn (`twist_lock/make_twist_lock.py`) |
+| 2b | **`SwingTrack_v2_twistlock`** (9 Dec 2026), **glued to the foot**. The twist lock pulls UP on the track (up to ~4 N with the arm folded over the back), so it must be fixed down. (a) **Test the base servo first**: sweep it end to end and check the tab screws are tight. Once the track is glued the base servo can't be lifted out or its −x tab screw reached without breaking the track off. (b) Dry-fit: lower the track straight down over the servo until its legs sit on the foot, straddling the cross arms (they key it). It should sit flat without rocking and not touch the servo. (c) Lift it off, lightly sand the leg feet and the matching foot surfaces, clean them with isopropyl alcohol. (d) Put a thin layer of **2-part epoxy** (or a gel superglue) on the leg feet only. Keep it off the servo, its wire and the wire lane. (e) Lower it back on, press down and hold it, wipe off any squeeze-out. (f) Let it cure fully (epoxy: overnight) before step 3: the Swing's hooks will pull on it. **Not hot glue**: it peels off PLA under a steady pull | lowered from above | 0.00 mm³ with foot, servo and Swing over a full turn (`twist_lock/make_twist_lock.py`) |
 | – | Push the base wire out of the open +x end of the cradle and under the 3 clips. Leave a little slack before the first clip | – | lane clear |
 | 3 | **Swing horn lock + twist lock (v4):** push a supplied horn (double-arm or cross) into the + recess under `Swing_v4_counterweight_twistlock` and fix it with 2 × M2 × 6 self-tapping screws from below, through two horn arm holes **at r ≤ 12 mm** into the disc (drill Ø1.5 pilots through the horn holes as a template; open the horn holes to Ø2.0). Run the base servo to the end of its travel where the FRONT arrow points to **−y** (yaw −90°), lower the Swing + horn onto the spline with the 4 hooks in the 4 track notches, then drive the SG90 horn screw into the spline **down through the Ø5 hole in the bay floor**. Move the base servo away from that end: the hooks turn under the lip and the Swing is locked (see `../twist_lock/README.md`, video `twist_lock_demo.mp4`) | lowered from above, then turned by the servo | drop-in 0.00 mm³ at yaw −90°, blocked elsewhere; lift blocked from yaw −70° to +90° |
 | 4 | Shoulder SG90 into the swing bay, then its 2 tab screws | lowered in from above; screws along the shaft | clear |
@@ -165,12 +165,14 @@ The BOM is in `../../../old_data/other_designs/full_designs_D0-D6_comparison/ass
 | Part | File | Print |
 | --- | --- | --- |
 | Foot (wide) | `03_cad/D6/stl/Foot_v2_wide.stl` | flat, no supports, brim, ≥ 180 mm bed |
-| Swing + counterweight pocket + horn lock, lid | `03_cad/D6/stl/Swing_v4_counterweight_twistlock.stl`, `SwingTrack_v2_twistlock.stl`, `Swing_v2_counterweight_lid.stl`; 2 × M2 × 6 self-tapping screws (horn to swing) | see `../counterweight/README.md` |
+| Swing + counterweight pocket + horn lock + twist-lock hooks, lid | `03_cad/D6/stl/Swing_v4_counterweight_twistlock.stl`, `Swing_v2_counterweight_lid.stl`; 2 × M2 × 6 self-tapping screws (horn to swing, holes at r ≤ 12 mm) | see `../twist_lock/README.md` |
+| Swing track (twist lock) | `03_cad/D6/stl/SwingTrack_v2_twistlock.stl`, glued to the foot with epoxy | flipped (lip on the bed), 4 perimeters, no supports |
 | ArmSpring, Arm, ArmFront, FrontPlate | `old_data/original_design/3d_models/` | supplied; repair the 3 non-closed STLs in the slicer (log in `flaw_log.csv`) |
 | Spanner head, slider, jaw, pinion **v2** | `03_cad/D6/stl/GripperSpanner*_v2.stl` | see `../spanner_gripper/README.md` §4. **Not v1** |
 | 5 × SG90 with their horns and screws | supplied | horns: base (under the swing), shoulder, elbow, wrist (on the fork outer faces) |
 | 7 × UK 2p coins, felt shim, M3 × 10 self-tapper | – | counterweight |
 | M2 × 8 self-tapper | – | jaw to slider |
+| 2-part epoxy (or gel superglue), isopropyl alcohol, fine sandpaper | – | glue `SwingTrack_v2_twistlock` to the foot (step 2b) |
 
 ## Firmware and test notes for the other subsystems
 

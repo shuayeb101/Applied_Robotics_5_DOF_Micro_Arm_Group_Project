@@ -32,7 +32,7 @@ The hooks line up with the notches **only when the base is at yaw −90°** (the
 
 ## Fitting (replaces steps 2b and 3 in `spanner_build/README.md`)
 
-1. Base servo screwed in. Lower the track straight down over it, legs on the foot straddling the cross arms.
+1. Base servo screwed in and **tested** (sweep it end to end). Lower the track straight down over it, legs on the foot straddling the cross arms, and **glue it to the foot with 2-part epoxy** on the leg feet (sand and clean both faces first; not hot glue). Let it cure before step 3: the hooks pull up on the track, so it must not lift. After this the base servo can't come out without breaking the track off. Full steps: `spanner_build/README.md` step 2b.
 2. Fix the horn to Swing v4 as for v3 (recess, 2 × M2 × 6 from below). Use horn holes **at r ≤ 12 mm**: the screw heads must stay inside the track's r 14 inner edge.
 3. Run the base servo to the end of its travel where the arm will point to **−y** (yaw −90°). Lower the Swing + horn onto the spline with the hooks in the notches.
 4. Drive the SG90 horn screw through the Ø5 hole in the bay floor.

@@ -16,6 +16,7 @@ A bayonet ("twist lock") between the Swing and the track:
   * Track v2: the v1 ring with an outward LIP at the top (r 14..19.5,
     LIP_T thick) over a slimmer band (r 14..17.3). Four NOTCHES are cut in the
     lip. Legs, feet, servo and wire-lane clearances are the same as v1.
+    GLUE it to the foot (2-part epoxy on the leg feet): the hooks pull up on it.
   * Swing v4: Swing_v3 plus four HOOKS hanging under the disc rim: a wall
     outside the lip and a tooth that reaches in UNDER the lip (TOOTH_IN..r).
     Two at +-40 deg (front, clear of the arm's wire drop at +x) and two at
