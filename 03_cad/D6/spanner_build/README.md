@@ -91,6 +91,7 @@ Two things this changed compared with earlier versions:
 | --- | --- | --- | --- |
 | 1 | Base SG90 into the `Foot_v2_wide` cradle | lowered in from above | clear |
 | 2 | Base tab screws (supplied), 2× | screwdriver from above | clear |
+| 2b | **`SwingTrack_v1`** (9 Dec 2026): lower it straight down over the base servo until its legs sit on the foot, straddling the cross arms (they key it). Optional dab of hot glue. Stick 1–2 layers of PTFE tape on the ring top | lowered from above | 0.00 mm³ with foot, servo and Swing over a full turn (`swing_track/make_swing_track.py`) |
 | – | Push the base wire out of the open +x end of the cradle and under the 3 clips. Leave a little slack before the first clip | – | lane clear |
 | 3 | **Swing horn lock (v3):** push a supplied horn (double-arm or cross) into the + recess under `Swing_v3_counterweight_hornlock` and fix it with 2 × M2 × 6 self-tapping screws from below, through two horn arm holes into the disc (drill Ø1.5 pilots through the horn holes as a template; open the horn holes to Ø2.0). Set the base servo to neutral, lower the Swing + horn onto the spline, arm direction on the FRONT arrow, then drive the SG90 horn screw into the spline **down through the Ø5 hole in the bay floor** (before step 4) | lowered from above | clear; 8.7 mm to the foot over a full turn |
 | 4 | Shoulder SG90 into the swing bay, then its 2 tab screws | lowered in from above; screws along the shaft | clear |

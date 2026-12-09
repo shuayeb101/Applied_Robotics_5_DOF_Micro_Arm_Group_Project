@@ -6,6 +6,8 @@
 >
 > ![Swing v3 horn lock](swing_v3_hornlock.png)
 >
+> **The real fix for the load is [`SwingTrack_v1`](../swing_track/README.md)**: a ring on the base under the disc rim, so the base carries the arm and the base servo only turns it. The horn lock keeps the Swing tied to the horn so it can't lift on the far side.
+>
 > **Fitting v3:** (a) push the horn into the recess, drill Ø1.5 pilots ~5 mm deep through two opposite arm holes, open those horn holes to Ø2.0, and screw the horn on from below; (b) base servo to neutral, lower Swing + horn onto the spline, front arrow forward; (c) drive the SG90 horn screw into the spline down through the Ø5 hole in the bay floor; (d) then fit the shoulder servo. Clear any support out of the recess first.
 
 **Problem:** the foot is a light 110 mm "+" shape. With the arm stretched out, especially toward a gap between two foot arms where the support edge is only ~39 mm from the yaw axis, the arm's weight can tip the whole robot forward. It also puts a large side load on the base SG90's output shaft.
