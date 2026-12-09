@@ -33,6 +33,7 @@ The same 11 parts, already in print orientation with settings, are in [`print_pa
 | [`counterweight/`](counterweight/README.md) | Swing counterweight calculation and generator |
 | [`wide_base/`](wide_base/README.md) | Wide base generator and preview |
 | [`print_package/`](print_package/) | Print zip and the script that makes it |
+| [`assembly/`](assembly/) | Whole D6 arm in a straight pose (`D6_assembly_straight.stl`, built by `build_assembly.py`). The CAD link lengths in `07_kinematics/cad_link_dimensions.md` come from it |
 | `sim_model/` | `arm_model.py`: the arm model used by every check and simulation (also used by the old D0–D6 comparison) |
 | `stl/` | The 11 print files above |
 
