@@ -1,8 +1,10 @@
+"""3D views of SwingTrack_v1 on Foot_v2_wide -> swing_track_3d.png. AI-assisted (Claude Code)."""
 import sys, numpy as np, trimesh, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-D6="/home/user/Applied_Robotics_5_DOF_Micro_Arm_Group_Project/03_cad/D6"
+from pathlib import Path
+D6=str(Path(__file__).resolve().parents[1])
 sys.path.insert(0, D6+"/sim_model"); import arm_model as am
 d=[x for x in am.DESIGNS if x.key=="D6"][0]
 if not d.parts: d.build()
