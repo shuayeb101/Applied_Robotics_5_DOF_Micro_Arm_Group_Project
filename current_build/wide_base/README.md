@@ -33,7 +33,7 @@ Check with a straight edge that the plate lies flat after printing. If it rocks,
 
 ## Simulated effect (full arm, `../../old_data/other_designs/full_designs_D0-D6_comparison/`)
 
-D6 (the group's chosen build: spanner gripper + swing counterweight) compared with the same arm on the supplied foot (D5). Full details in [`../spanner_build/README.md`](../spanner_build/README.md).
+D6 (the group's chosen build: spanner gripper + swing counterweight) compared with the same arm on the supplied foot (D5). Full details in [`../build_guide/README.md`](../build_guide/README.md).
 
 | | D5 supplied foot | **D6 wide base** |
 | --- | --- | --- |

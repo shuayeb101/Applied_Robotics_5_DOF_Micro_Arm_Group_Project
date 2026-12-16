@@ -16,8 +16,8 @@
 - Add the new version to `current_build/stl/` with a version suffix, and update every place that names the part:
   - `current_build/README.md` (parts list)
   - `current_build/sim_model/arm_model.py`
-  - `current_build/spanner_build/fit_check.py`, `render_fit.py` and `drawing.py`
-  - `current_build/assembly/build_assembly.py`
+  - `current_build/build_guide/fit_check.py`, `render_fit.py` and `drawing.py`
+  - `current_build/assembly/build_assembly.py` and `current_build/assembly/overview/gen_overview.py` (then re-make `D6_overview.png`, see `current_build/assembly/README.md`)
   - `current_build/print_package/make_print_package.py`
-- Then re-run `fit_check.py` and `simulate_build.py` in `current_build/spanner_build/`.
+- Then re-run `fit_check.py` and `simulate_build.py` in `current_build/build_guide/`.
 - Move the replaced part (and anything only it used) into `old_data/other_designs/superseded_parts/`. Add a row to `old_data/README.md`.

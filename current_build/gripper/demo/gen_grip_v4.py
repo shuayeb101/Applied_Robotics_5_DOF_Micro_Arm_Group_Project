@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Polygon as MP, Rectangle  # noqa: E402
 
 CB = Path(__file__).resolve().parents[2]                      # current_build/
-for sub in ("spanner_gripper", "sim_model", "assembly"):
+for sub in ("gripper", "sim_model", "assembly"):
     sys.path.insert(0, str(CB / sub))
 import spanner_gripper as sg  # noqa: E402
 import make_gripper_v4 as g4  # noqa: E402

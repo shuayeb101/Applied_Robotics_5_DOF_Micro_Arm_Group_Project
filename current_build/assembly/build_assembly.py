@@ -1,6 +1,6 @@
 """Build an assembled STL of the arm the group is building: design D6
-(spanner gripper v2 + swing counterweight + wide base, see current_build/spanner_build/
-on the design branch), in a straight pose.
+(spanner gripper v4 + swing counterweight with twist lock + wide base, see
+current_build/README.md), in a straight pose.
 
 Pose: every pitch joint straight, arm laid out horizontally along +X, gripper at
 a 13.5 mm gap. Units mm. World frame: origin on the table under the base axis,
@@ -27,7 +27,7 @@ import os, struct
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# All 11 D6 parts, including the four supplied parts D6 uses unchanged
+# All 12 D6 parts, including the four supplied parts D6 uses unchanged
 PARTS = os.path.join(HERE, '..', 'stl')
 NEW = PARTS
 

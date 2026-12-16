@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon as MP, Rectangle
 
 D6 = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(D6 / "spanner_gripper")); sys.path.insert(0, str(D6 / "sim_model"))
+sys.path.insert(0, str(D6 / "gripper")); sys.path.insert(0, str(D6 / "sim_model"))
 import spanner_gripper as sg, arm_model as am
 OUT = Path(__file__).resolve().parent
 (OUT / "parts").mkdir(exist_ok=True); (OUT / "inset").mkdir(exist_ok=True)

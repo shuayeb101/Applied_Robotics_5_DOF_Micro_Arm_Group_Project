@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arm_model as am  # noqa: E402
 
 # Results of the D0-D6 comparison (run as a script) stay with that old comparison.
-# current_build/spanner_build/simulate_build.py imports this file for its checks only.
+# current_build/build_guide/simulate_build.py imports this file for its checks only.
 OUT = os.path.join(am.REPO, "old_data", "other_designs", "full_designs_D0-D6_comparison", "results")
 LINK_IDX = {k: i for i, k in enumerate(am.LINKS)}
 

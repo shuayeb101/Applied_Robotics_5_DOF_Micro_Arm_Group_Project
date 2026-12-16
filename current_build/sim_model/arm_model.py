@@ -266,7 +266,7 @@ def gripper_spanner(gap=13.5):
                   f"{NEW}/FrontPlate.stl")]
     # Gripper v4 (Dec 2026): Head v4 + Slider v4 + Pinion v4 (m1 z20) and the
     # unchanged Jaw v2, which sits 2 mm further in +x with the v4 slider
-    # (spanner_gripper/make_gripper_v4.py). STLs are in the FrontPlate frame, jaw closed.
+    # (gripper/make_gripper_v4.py). STLs are in the FrontPlate frame, jaw closed.
     for nm, hw, dx in (("GripperSpannerHead_v4", 2 * M2_MASS, 0.0), ("GripperSpannerSlider_v4", 0, 0.0),
                        ("GripperSpannerJaw_v2", M2_MASS, GRIPPER_V4_JAW_DX), ("GripperSpannerPinion_v4", 0, 0.0)):
         src = f"{NEW}/{nm}.stl"

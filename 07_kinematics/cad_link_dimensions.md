@@ -1,6 +1,6 @@
 # Link dimensions from the CAD assembly: design D6 (spanner gripper)
 
-**Source:** `current_build/assembly/D6_assembly_straight.stl`, built by `current_build/assembly/build_assembly.py`. D6 is the design the group is building: spanner gripper v2 + swing counterweight + wide base (`03_cad/spanner_build/` on the design branch).
+**Source:** `current_build/assembly/D6_assembly_straight.stl`, built by `current_build/assembly/build_assembly.py`. D6 is the design the group is building: spanner gripper v2 + swing counterweight + wide base (`03_cad/build_guide/` on the design branch).
 **Status:** CAD nominal values. They agree with the group's design model (`current_build/sim_model/arm_model.py`: shoulder axis 46.6 mm, spanner TCP 39.3 mm in front of the FrontPlate). Confirm them with callipers on the built arm; measured values go in `link_measurements.md`, table 2.
 
 ![Link lengths from the D6 CAD assembly](link_lengths_cad.png)

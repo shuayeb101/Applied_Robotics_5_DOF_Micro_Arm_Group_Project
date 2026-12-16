@@ -18,7 +18,7 @@ import trimesh
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "sim_model"))
 sys.path.insert(0, os.path.join(HERE, "..", "wide_base"))
-sys.path.insert(0, os.path.join(HERE, "..", "spanner_gripper"))
+sys.path.insert(0, os.path.join(HERE, "..", "gripper"))
 import arm_model as am  # noqa: E402
 import make_wide_foot as wf  # noqa: E402
 import spanner_gripper as sg  # noqa: E402

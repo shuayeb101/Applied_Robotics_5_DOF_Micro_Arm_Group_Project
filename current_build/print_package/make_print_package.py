@@ -1,5 +1,5 @@
 """Build the print package for the confirmed main design (D6):
-spanner gripper v2 + swing counterweight + wide base.
+spanner gripper v4 + swing counterweight with twist lock + wide base.
 
 Every part that has to be printed is copied once, laid in its print orientation
 (flat face on the bed, z = 0, centred), written as binary STL, and listed with
@@ -100,7 +100,7 @@ def main():
         "Not needed from the supplied set: Foot, Swing, GripperGear, GripperRackTop,",
         "GripperRackBottom, GripperLeft, GripperRight (replaced in this design).",
         "",
-        "Design files, checks and assembly instructions: current_build/spanner_build/README.md",
+        "Design files, checks and assembly instructions: current_build/build_guide/README.md",
         "in the group repository. Designed with AI assistance (Claude Code).",
     ]
     with open(os.path.join(OUT, "PRINT_SHEET.txt"), "w") as f:

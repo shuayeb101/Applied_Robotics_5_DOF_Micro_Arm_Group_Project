@@ -22,7 +22,7 @@ Change (everything else is the v2 head, unchanged)
   is raised to z 10 (outside the jaw's path) to give the slot a 2.5 mm roof.
   The slot stops at the end wall.
 * The slider now goes in from the -y end (under the fixed jaw, through the
-  same channel), BEFORE the head is screwed on (spanner_build step 7/8).
+  same channel), BEFORE the head is screwed on (build_guide step 7/8).
 * The 2 head screw holes are opened from 2.3 to 2.8 mm (build: the printed v2
   holes were too small for the screws and had to be drilled).
 * Use with GripperSpannerSlider_v3 (fin); jaw v2 and pinion v3 unchanged.

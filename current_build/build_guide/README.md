@@ -1,16 +1,26 @@
-# Main design (confirmed 26 Nov 2026): D6, spanner gripper + swing counterweight + wide base
+# D6 build guide: assembly, checks and evidence
 
-> **Status: confirmed as the build design after a full check against the brief and the group's objectives (below). Designed and checked in CAD and simulation; not printed or built yet.** These results come from the design stage. They are not measured evidence for `08_tests/`. Dry-fit the first prints before relying on them.
-> **AI disclosure:** the wide base, spanner v2, these checks and this README were produced with AI assistance (Claude Code). The group must check and understand them before using them in the report.
+The manual for building D6 and the evidence that the design works. What D6 is and the parts list: [`../README.md`](../README.md).
 
-The group chose to build the **spanner gripper with the swing counterweight**. D6 is that build, plus:
+> **Status: designed and checked in CAD and simulation; not printed or built yet.** These results come from the design stage. They are not measured evidence for `08_tests/`. Dry-fit the first prints before relying on them.
+> **AI disclosure:** the wide base, the spanner gripper (v2–v4), these checks and this README were produced with AI assistance (Claude Code). The group must check and understand them before using them in the report.
 
-1. **Wide base** (`../wide_base/`, `Foot_v2_wide.stl`). The supplied foot stays intact inside a Ø180 × 1.6 mm plate, with sloped buttresses on the servo cradle, a wire lane and engraved pick/place targets. It removes the counterweight's one weak point (tipping backward when the shoulder leans back).
-2. **Spanner gripper v2** (`../spanner_gripper/`, `GripperSpanner*_v2.stl`). Same mechanism as v1, but it now fits the real SG90 stack (see below). **v1 does not fit and must not be printed.**
+D6 is the supplied arm plus a **wide base** (`../wide_base/`), a **counterweight swing with twist lock** (`../counterweight/`, `../twist_lock/`) and the **spanner gripper v4** (`../gripper/`). The links, ArmFront and FrontPlate are the supplied parts.
+
+**Contents**
+
+1. [Objectives check](#objectives-check-26-nov-2026): every objective from the brief and the group, met or not, with evidence
+2. [Confirmation checklist](#confirmation-checklist-fit-assembly-wiring): do the servos fit, can it be assembled, is there room for wires; [what still has to be measured](#what-still-has-to-be-measured-on-the-real-build)
+3. [How the servos were sized](#how-the-servos-were-sized)
+4. [**Hand-assembly order**](#hand-assembly-order-all-steps-checked): steps 1–10b, then wiring
+5. [Simulated performance](#simulated-performance-simulate_buildpy-re-run-16-dec-2026-with-gripper-v4): tipping, pick-and-place map and work area, joint limits
+6. [Key dimensions](#key-dimensions) (drawing)
+7. [Parts](#parts) and [firmware notes](#firmware-and-test-notes-for-the-other-subsystems)
+8. [Re-run](#re-run) the checks, and [limits](#limits) of this evidence
 
 ## Objectives check (26 Nov 2026)
 
-Every objective that applies to the mechanical design, from the brief (CT6056 case study), the spanner gripper's requirements (`../spanner_gripper/README.md` §8) and the group's own goals. **Design** = met by the CAD / simulation. **Build** = the design is ready, and the evidence comes from the physical tests the brief asks for.
+Every objective that applies to the mechanical design, from the brief (CT6056 case study), the spanner gripper's requirements (`../gripper/README.md` §8) and the group's own goals. **Design** = met by the CAD / simulation. **Build** = the design is ready, and the evidence comes from the physical tests the brief asks for.
 
 | # | Objective (source) | Result | Evidence |
 | --- | --- | --- | --- |
@@ -29,7 +39,7 @@ Every objective that applies to the mechanical design, from the brief (CT6056 ca
 | B7 | Servo loads within limits (Tasks 3, 4) | **Met.** Peak static 39 / 22 / 10 % of stall; base 13 % for 90° in 0.6 s | D6 TRQ, YAW |
 | B8 | Kinematic model: link lengths, frames, tool offset (Task 7) | **Met.** Links unchanged (49.5 mm); shoulder axis 46.6 mm above the table; TCP 39.3 mm out, offset `gap/2 − 6.75` mm sideways | drawing E, spanner §7 |
 | B9 | Gripper: evaluate the original, ≥ 2 concepts, justified selection (Task 10.3–10.4) | **Met.** Original evaluated; spanner concepts A/B/C + mini claw compared; selection justified and confirmed by simulation | spanner README §2–3, `full_designs` |
-| B10 | Dimensioned CAD; check clearances, gear/rack mesh, wall thickness, servo travel, symmetry, slicer warnings (Task 10.5) | **Met.** Key-dimension sheet; mechanism sim 12/12 for v4 (mesh, backlash 0.23 mm, contact ratio 1.77, stresses); 140° of the SG90's 180°; asymmetry is by design (datum jaw) with the offset documented; new STLs watertight (repair the 3 supplied ones) | `results/key_dimensions.png`, `../spanner_gripper/sim/` |
+| B10 | Dimensioned CAD; check clearances, gear/rack mesh, wall thickness, servo travel, symmetry, slicer warnings (Task 10.5) | **Met.** Key-dimension sheet; mechanism sim 12/12 for v4 (mesh, backlash 0.23 mm, contact ratio 1.77, stresses); 140° of the SG90's 180°; asymmetry is by design (datum jaw) with the offset documented; new STLs watertight (repair the 3 supplied ones) | `results/key_dimensions.png`, `../gripper/sim/` |
 | B11 | Two test objects of different width/shape within range (Task 10.1) | **Met.** 15 mm cube and 12 × 20 mm cylinder inside the 1.0–25.4 mm opening (v4); objects up to about 24 mm | spanner §6 |
 | GRIP-01 | Opening ≥ 18 mm | **Design: met.** 24.4 mm range (1.0–25.4, gripper v4; v3 was 1.0–20.5) | spanner sim |
 | GRIP-02 | Jaw faces parallel within 0.5 mm | **Design: met.** Dovetail lift play 0.38 mm, side play 0.20 mm | spanner sim |
@@ -43,7 +53,7 @@ Every objective that applies to the mechanical design, from the brief (CT6056 ca
 
 | Question | Answer | Evidence |
 | --- | --- | --- |
-| Do all 5 SG90s fit their slots? | **Yes.** 0.00 mm overlap with every part. The only contact is the designed 0.03 mm press fit of the pinion on the spline | `fit_check.py` → FIT, `results/fit_sections.png` |
+| Do all 5 SG90s fit their slots? | **Yes.** 0.00 mm overlap with every part. The only contact is the designed 0.14 mm press fit of the pinion on the spline | `fit_check.py` → FIT, `results/fit_sections.png` |
 | Can it be assembled step by step by hand? | **Yes.** All 10 assembly moves and all 8 screws are clear. The counterweight lid screw can be reached with the whole arm fitted | `fit_check.py` → ASSY, order below |
 | Is there room for the wires? | **Yes.** No new material is in any servo's wire path. The base wire has its own lane under 3 clips, and the swing passes ≥ 12 mm above it. The counterweight stays 45 mm from the arm's wire bundle | `fit_check.py` → WIRE |
 | Is the original geometry kept? | **Yes.** Foot and Swing: 0.00 mm³ of the supplied parts removed. Links, ArmFront and FrontPlate are unchanged | `full_designs` ASM-3, ASM-5 |
@@ -51,10 +61,12 @@ Every objective that applies to the mechanical design, from the brief (CT6056 ca
 | Can the servos hold it? | **Yes.** Peak static load 39 / 22 / 10 % of stall (shoulder / elbow / wrist) | `full_designs` D6 TRQ |
 | Does pick-and-place work? | **Yes.** All 10 tasks pass (cube and cylinder, 60–100 mm, up to ±90°) | `simulate_build.py` TASK |
 
-**What still has to be measured on the real build** (the CAD can't settle these):
+### What still has to be measured on the real build
+
+The CAD can't settle these:
 
 1. The **swing height** above the table (model: 33.7 mm, set by the base servo + horn stack).
-2. **`boss_top`** on the gripper servo. This is the height of the boss top above the FrontPlate front face (model: 10.8 mm). If it differs, regenerate spanner v2: everything moves with it.
+2. **`boss_top`** on the gripper servo. This is the height of the boss top above the FrontPlate front face (model: 10.8 mm). If it differs, change `boss_top` in `../gripper/spanner_gripper.py` and re-run `../gripper/make_gripper_v4.py`: everything moves with it.
 3. The **spline press fit** of the printed pinion. Print it first and test it on a servo.
 4. **Plate flatness** of the printed foot, and the **real masses** of all parts.
 
@@ -99,7 +111,7 @@ Two things this changed compared with earlier versions:
 | – | ArmSpring, elbow SG90, Arm, wrist SG90, ArmFront as in the supplied build (horns on the forks' outer faces) | – | supplied parts, unchanged |
 | 6 | Gripper SG90 through the FrontPlate window into the ArmFront bay, case first | pushed in | clear |
 | 7 | `GripperSpannerHead_v4` (closed +y end as v3; v4 16 Dec 2026) over the case onto the tabs. **2 × M2 × 10 bolts** (M2 × 10–12; the supplied SG90 tab screws are too short) down the Ø2.8 counterbored holes (head → tab → plate), threaded into the ArmFront posts | pushed on; screws along the shaft | clear |
-| 8 | `GripperSpannerSlider_v4` (fin up into the head's slot as v3; 34 mm rack) into the dovetail from the **−y end** (the fixed-jaw end; it passes under the fixed jaw), fin in the slot in the head's slanted wall. The +y end is closed by the end wall, which stops the slider 1 mm past full open so it can't run off the pinion and fall out | slid in from −y | clear (`spanner_gripper/make_head_v3.py`) |
+| 8 | `GripperSpannerSlider_v4` (fin up into the head's slot as v3; 34 mm rack) into the dovetail from the **−y end** (the fixed-jaw end; it passes under the fixed jaw), fin in the slot in the head's slanted wall. The +y end is closed by the end wall, which stops the slider 1 mm past full open so it can't run off the pinion and fall out | slid in from −y | clear (`gripper/make_head_v3.py`) |
 | 9 | Servo to CLOSED. Press `GripperSpannerPinion_v4` (20 teeth) onto the spline (1 mm jaw gap), then fit the horn screw. | pressed on | press fit 0.12 mm (spline socket) |
 | 10 | `GripperSpannerJaw_v2` onto the slider tenon, then its M2 × 8 screw | pushed on | clear |
 | 10b | **Calibrate the gripper limits.** Step the gripper servo from closed toward open in 5° steps. Note the angle where the slider just touches the end wall (the servo buzzes or the jaw stops moving), and set the firmware open limit (`hi[4]` in `micro_arm.ino`, now 150) about 5° short of it. Do the same at closed: stop when the jaws touch (`lo[4]`, now 30). The servo must never push the slider into the wall or the jaws into each other: it stalls and heats | – | – |
@@ -171,7 +183,7 @@ The parts list is the table below (and `../README.md`). The older BOM and HOME m
 | Swing + counterweight pocket + horn lock + twist-lock hooks, lid | `current_build/stl/Swing_v4_counterweight_twistlock.stl`, `Swing_v2_counterweight_lid.stl`; 2 × M2 × 6 self-tapping screws (horn to swing, holes at r ≤ 12 mm) | see `../twist_lock/README.md` |
 | Swing track (twist lock) | `current_build/stl/SwingTrack_v2_twistlock.stl`, glued to the foot with epoxy | flipped (lip on the bed), 4 perimeters, no supports |
 | ArmSpring, Arm, ArmFront, FrontPlate | `current_build/stl/` (unchanged copies of the supplied parts) | supplied; repair the 3 non-closed STLs in the slicer (log in `flaw_log.csv`) |
-| Spanner head **v4**, slider **v4**, jaw **v2**, pinion **v4** | `current_build/stl/GripperSpannerHead_v4.stl`, `GripperSpannerSlider_v4.stl`, `GripperSpannerJaw_v2.stl`, `GripperSpannerPinion_v4.stl` | see `../spanner_gripper/README.md` §4. v4 parts only fit each other: don't mix with v3 (in `old_data/`) |
+| Spanner head **v4**, slider **v4**, jaw **v2**, pinion **v4** | `current_build/stl/GripperSpannerHead_v4.stl`, `GripperSpannerSlider_v4.stl`, `GripperSpannerJaw_v2.stl`, `GripperSpannerPinion_v4.stl` | see `../gripper/README.md` §4. v4 parts only fit each other: don't mix with v3 (in `old_data/`) |
 | 5 × SG90 with their horns and screws | supplied | horns: base (under the swing), shoulder, elbow, wrist (on the fork outer faces) |
 | 7 × UK 2p coins, felt shim, M3 × 10 self-tapper | – | counterweight |
 | M2 × 8 self-tapper | – | jaw to slider |
@@ -181,7 +193,7 @@ The parts list is the table below (and `../README.md`). The older BOM and HOME m
 ## Firmware and test notes for the other subsystems
 
 - **Floor:** surface 1.6 mm for r < 89 mm, 0 outside. Object centres not at 83–97 mm.
-- **Spanner TCP:** 39.3 mm in front of the FrontPlate, offset sideways by `gap/2 − 6.75` mm (`../spanner_gripper/README.md` §7).
+- **Spanner TCP:** 39.3 mm in front of the FrontPlate, offset sideways by `gap/2 − 6.75` mm (`../gripper/README.md` §7).
 - **No shoulder ≤ 110° rule.** Keep the speed limits for smoothness and current, not for tipping.
 - **Repeatability (GRIP-05, TASK-01):** use the engraved targets and the rim ticks every 15°.
 
@@ -192,22 +204,22 @@ pip install numpy scipy trimesh manifold3d python-fcl matplotlib networkx lxml s
 ```
 
 ```bash
-python3 current_build/spanner_build/fit_check.py
+python3 current_build/build_guide/fit_check.py
 ```
 
 ```bash
-python3 current_build/spanner_build/simulate_build.py
+python3 current_build/build_guide/simulate_build.py
 ```
 
 ```bash
-python3 current_build/spanner_build/render_fit.py
+python3 current_build/build_guide/render_fit.py
 ```
 
 ```bash
-python3 current_build/spanner_build/drawing.py
+python3 current_build/build_guide/drawing.py
 ```
 
-`fit_check.py` takes a few seconds and `simulate_build.py` about a minute. Current videos: `../spanner_gripper/renders/gripper_v4_demo.mp4` (whole arm, then gripper v4 assembly and working) and `../twist_lock/twist_lock_demo.mp4`. The older whole-arm D6 renders and video in `../../old_data/other_designs/full_designs_D0-D6_comparison/` were made before the twist lock and gripper v4.
+`fit_check.py` takes a few seconds and `simulate_build.py` about a minute. Current videos: `../gripper/renders/gripper_v4_demo.mp4` (whole arm, then gripper v4 assembly and working) and `../twist_lock/twist_lock_demo.mp4`. The older whole-arm D6 renders and video in `../../old_data/other_designs/full_designs_D0-D6_comparison/` were made before the twist lock and gripper v4.
 
 ## Limits
 

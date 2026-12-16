@@ -15,9 +15,21 @@ Group case study for **CT6056 Applied Robotics** (London Metropolitan University
 | | | Kinematics, calibration and safety |
 | | | Host interface, motion and gripper |
 
-## The current build
+## Start here
 
-**[`current_build/`](current_build/README.md) is the arm we are building: design D6 (spanner gripper v4, counterweight swing with twist lock, wide base).** Print, check, simulate and make videos only from there. Everything else that is CAD is in [`old_data/`](old_data/README.md): history for the report, not the build.
+**The arm we are building is D6, and everything for it is in [`current_build/`](current_build/README.md).** Open that README first: it has a labelled picture of the arm, the parts list and an "I want to…" table.
+
+| I want to… | Go to |
+| --- | --- |
+| See what we're building | [`current_build/README.md`](current_build/README.md) |
+| Print the parts | [`current_build/print_package/`](current_build/print_package/README.md) |
+| Assemble it | [`current_build/build_guide/`](current_build/build_guide/README.md#hand-assembly-order-all-steps-checked) |
+| Wire it | [`04_hardware/`](04_hardware/) |
+| Program it | [`05_firmware/`](05_firmware/) and [`06_host_gui/`](06_host_gui/) |
+| Kinematics | [`07_kinematics/`](07_kinematics/) |
+| Record test results | [`08_tests/`](08_tests/) |
+
+D6 = spanner gripper v4 (opens 1–25 mm) + counterweight swing with twist lock + wide base, on the supplied links. Anything CAD-related in [`old_data/`](old_data/README.md) is history for the report: don't print or simulate from it.
 
 ## Repository structure
 
