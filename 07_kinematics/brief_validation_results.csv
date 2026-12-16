@@ -1,0 +1,11 @@
+Test ID,Expected,Observed,Outcome,Scope
+REF-01,"Both branches agree; angle <= 1e-6 deg, FK <= 0.01 mm",Max angle difference 2.842e-14 deg; independent FK residual 1.421e-14 mm,PASS,SIMULATION ONLY
+REF-02,"Both branches agree; angle <= 1e-6 deg, FK <= 0.01 mm",Max angle difference 0.000e+00 deg; independent FK residual 7.105e-15 mm,PASS,SIMULATION ONLY
+REF-03,"Both branches agree; angle <= 1e-6 deg, FK <= 0.01 mm",Max angle difference 2.842e-14 deg; independent FK residual 1.421e-14 mm,PASS,SIMULATION ONLY
+REF-04,"Both branches agree; angle <= 1e-6 deg, FK <= 0.01 mm",Max angle difference 0.000e+00 deg; independent FK residual 7.105e-15 mm,PASS,SIMULATION ONLY
+REF-05,"Both branches agree; angle <= 1e-6 deg, FK <= 0.01 mm",Max angle difference 2.842e-14 deg; independent FK residual 3.178e-14 mm,PASS,SIMULATION ONLY
+REF-06,"Both branches agree; angle <= 1e-6 deg, FK <= 0.01 mm",Max angle difference 1.705e-13 deg; independent FK residual 8.882e-16 mm,PASS,SIMULATION ONLY
+REACH-OUTER,Unreachable in both implementations,GEOMETRIC_UNREACHABLE,PASS,SIMULATION ONLY
+REACH-INNER,Unreachable in both implementations,GEOMETRIC_UNREACHABLE,PASS,SIMULATION ONLY
+PATH-01,All 61 samples accepted,"(True, 60, 61, (60, 45), 'ALL_SAMPLES_ACCEPTED')",PASS,SIMULATION ONLY
+PATH-02,"Endpoints accepted, intermediate no-go intersection rejected","Endpoints True/True; sample result (False, 28, 61, (28.0, 45.0), 'NO_GO')",PASS,SIMULATION ONLY

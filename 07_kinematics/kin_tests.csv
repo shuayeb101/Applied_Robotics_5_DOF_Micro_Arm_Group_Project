@@ -1,9 +1,9 @@
 Target ID,Target x (mm),Target y (mm),IK branch A (deg),IK branch B (deg),Chosen branch and reason,FK residual (mm),Physical result/error (mm),Pass/fail
-KIN-01,,,,,,,,
-KIN-02,,,,,,,,
-KIN-03,,,,,,,,
-KIN-04,,,,,,,,
-KIN-05,,,,,,,,
-KIN-B1 (near boundary),,,,,,,,
-KIN-U1 (unreachable),,,,,,,,
-KIN-U2 (limit-violating),,,,,,,,
+KIN-01,100,70,(-5.738267; 95.379379) [accepted],(75.722307; -95.379379) [accepted],DEMO ONLY; A_POSITIVE; FIRST_VALID_BRANCH_POSITIVE_PREFERRED,4.019437e-14,PENDING - no hardware test performed,PASS (numerical only)
+KIN-02,120,40,(-20.781952; 91.432544) [accepted],(57.651849; -91.432544) [accepted],DEMO ONLY; A_POSITIVE; FIRST_VALID_BRANCH_POSITIVE_PREFERRED,2.561898e-14,PENDING - no hardware test performed,PASS (numerical only)
+KIN-03,75,90,(7.875864; 99.624334) [accepted],(92.512994; -99.624334) [accepted],DEMO ONLY; A_POSITIVE; FIRST_VALID_BRANCH_POSITIVE_PREFERRED,5.123797e-14,PENDING - no hardware test performed,PASS (numerical only)
+KIN-04,40,120,(32.348151; 91.432544) [accepted],(110.781952; -91.432544) [accepted],DEMO ONLY; A_POSITIVE; FIRST_VALID_BRANCH_POSITIVE_PREFERRED,6.394885e-14,PENDING - no hardware test performed,PASS (numerical only)
+KIN-05,140,80,(6.359660; 53.130102) [accepted],(53.130102; -53.130102) [accepted],DEMO ONLY; A_POSITIVE; FIRST_VALID_BRANCH_POSITIVE_PREFERRED,2.842171e-14,PENDING - no hardware test performed,PASS (numerical only)
+KIN-B1 (near boundary),179.9,0,(-1.708234; 3.843705) [accepted],(1.708234; -3.843705) [accepted],DEMO ONLY; A_POSITIVE; FIRST_VALID_BRANCH_POSITIVE_PREFERRED,3.067753e-14,PENDING - no hardware test performed,PASS (numerical only)
+KIN-U1 (unreachable),181,0,N/A,N/A,DEMO ONLY; None; GEOMETRIC_UNREACHABLE,N/A,PENDING - no hardware test performed,PASS (numerical only)
+KIN-U2 (limit-violating),20.1,0,(-5.112024; 178.717200) [rejected: ELBOW_LIMIT],(5.112024; -178.717200) [rejected: ELBOW_LIMIT],DEMO ONLY; None; NO_VALID_BRANCH,3.557152e-14,PENDING - no hardware test performed,PASS (numerical only)
