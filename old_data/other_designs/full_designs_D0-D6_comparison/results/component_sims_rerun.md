@@ -4,7 +4,7 @@ The two gripper concepts each come with their own mechanism simulation. They wer
 
 | Simulation | Command | Outcome |
 | --- | --- | --- |
-| Spanner gripper: rigid-body sweep, 141 steps, 12 checks | `python3 03_cad/D6/spanner_gripper/simulate.py` | Report **identical** to the committed `spanner_gripper/sim/simulation_report.md`. All 12 checks pass. |
+| Spanner gripper: rigid-body sweep, 141 steps, 12 checks | `python3 current_build/spanner_gripper/simulate.py` | Report **identical** to the committed `spanner_gripper/sim/simulation_report.md`. All 12 checks pass. |
 | Mini claw: open/close mechanism, 193 poses, 2,895 pair checks | `python3 old_data/other_designs/mini_claw/sim/mechanism_sim.py` (needs OpenSCAD) | Report **identical** to the committed `mini_claw/sim/results/mechanism_report.md`. No overlaps, 0.07 mm mesh gap. |
 | Mini claw: MuJoCo grip, quick mode (1 trial per curl, cube, μ 0.12) | `python3 mini_claw/sim/grip_sim.py --quick` | Same trend as the full committed run (table below). The chosen 30° curl holds the cube with 0.07 mm slip. |
 

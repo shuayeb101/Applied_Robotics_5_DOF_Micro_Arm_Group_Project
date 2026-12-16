@@ -19,7 +19,7 @@ import sys
 import trimesh
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "03_cad", "D6", "sim_model"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "current_build", "sim_model"))
 import arm_model as am  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assemblies")

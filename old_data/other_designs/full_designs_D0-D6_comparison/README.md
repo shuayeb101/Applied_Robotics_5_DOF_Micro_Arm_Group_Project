@@ -5,9 +5,9 @@
 
 The team has three part redesigns, each on its own branch: two replacement grippers and one swing counterweight. This folder combines them with the 11 supplied parts into **six complete arms**, every valid combination of {original, mini claw, spanner} gripper × {original, counterweight} swing. It then puts each full arm through the same set of simulated tests.
 
-> **Correction (servo fit check):** the tables below were computed with an approximate SG90 model and a swing height of 27.2 mm. A later check against the supplied servo slots and SG90 datasheets put the swing at **33.7 mm** and the servos 2.5 mm further out of their seats. It also showed that the spanner **v1** head can't be assembled on the real servo, so it was replaced by **v2**. `results/*.json`, the renders and the D6 video have been regenerated with the corrected model. The tables below have not: the rankings hold, but the numbers have moved by a few mm or %. Use [`../../../03_cad/D6/spanner_build/README.md`](../../../03_cad/D6/spanner_build/README.md) for the corrected D6 figures.
+> **Correction (servo fit check):** the tables below were computed with an approximate SG90 model and a swing height of 27.2 mm. A later check against the supplied servo slots and SG90 datasheets put the swing at **33.7 mm** and the servos 2.5 mm further out of their seats. It also showed that the spanner **v1** head can't be assembled on the real servo, so it was replaced by **v2**. `results/*.json`, the renders and the D6 video have been regenerated with the corrected model. The tables below have not: the rankings hold, but the numbers have moved by a few mm or %. Use [`../../../current_build/spanner_build/README.md`](../../../current_build/spanner_build/README.md) for the corrected D6 figures.
 
-**Update: the group chose the spanner gripper with the counterweight.** **D6** is that build on the new wide base (`../../../03_cad/D6/wide_base/`, `Foot_v2_wide.stl`). It is simulated with the same tests below, and in more depth in [`../../../03_cad/D6/spanner_build/`](../../../03_cad/D6/spanner_build/README.md): start there for the chosen build.
+**Update: the group chose the spanner gripper with the counterweight.** **D6** is that build on the new wide base (`../../../current_build/wide_base/`, `Foot_v2_wide.stl`). It is simulated with the same tests below, and in more depth in [`../../../current_build/spanner_build/`](../../../current_build/spanner_build/README.md): start there for the chosen build.
 
 ![Comparison of all designs](results/comparison.png)
 
@@ -32,7 +32,7 @@ Each design has:
 - `results/<key>_home.png` and `<key>_reach.png`: renders at HOME and at the furthest stable reach. Pink = new or modified part.
 - `results/<key>_results.json`: every number below. `results/<key>_sweep.csv.gz` has every pose tested.
 
-The printable STLs are not duplicated. The BOMs point to the single copy of each file in `old_data/original_design/3d_models/`, `03_cad/D6/stl/` and `old_data/other_designs/mini_claw/stl/`.
+The printable STLs are not duplicated. The BOMs point to the single copy of each file in `old_data/original_design/3d_models/`, `current_build/stl/` and `old_data/other_designs/mini_claw/stl/`.
 
 ### Videos
 
@@ -108,7 +108,7 @@ Task: 15 mm cube, 5 g, picked at −45° yaw and placed at +45° yaw (both are d
 
 ### Recommendation
 
-**Group decision: spanner + counterweight, built on the wide base (D6).** With the wide base it is stable in 100 % of collision-free poses (front and back) and passes pick-and-place at 60–100 mm with 79–85 mm tip margin. Details, the pick-and-place map and firmware notes: [`../../../03_cad/D6/spanner_build/README.md`](../../../03_cad/D6/spanner_build/README.md).
+**Group decision: spanner + counterweight, built on the wide base (D6).** With the wide base it is stable in 100 % of collision-free poses (front and back) and passes pick-and-place at 60–100 mm with 79–85 mm tip margin. Details, the pick-and-place map and firmware notes: [`../../../current_build/spanner_build/README.md`](../../../current_build/spanner_build/README.md).
 
 *Original recommendation, before the group's decision and the wide base:*
 
@@ -172,7 +172,7 @@ cd old_data/other_designs/full_designs_D0-D6_comparison
 ```
 
 ```bash
-python3 simulate_designs.py
+python3 ../../../current_build/sim_model/simulate_designs.py
 ```
 
 ```bash
@@ -186,9 +186,9 @@ python3 build_assemblies.py
 | File | Purpose |
 | --- | --- |
 | `arm_model.py` | Part placement, kinematics, mass model, the designs D0–D6 |
-| `simulate_designs.py` | All tests and plots |
+| `../../../current_build/sim_model/simulate_designs.py` | All tests and plots (moved to the current build, which uses it; run as a script it still writes here) |
 | `build_assemblies.py` | Assembled STL/3MF and BOM per design |
 | `results/` | Results, renders, comparison plot, per-pose sweeps |
 | `assemblies/` | Assembled models and BOMs |
 
-The component designs these build on are in `../mini_claw/`, `../../../03_cad/D6/spanner_gripper/` and `../../../03_cad/D6/counterweight/`. Each was imported unchanged from its own branch.
+The component designs these build on are in `../mini_claw/`, `../../../current_build/spanner_gripper/` and `../../../current_build/counterweight/`. Each was imported unchanged from its own branch.

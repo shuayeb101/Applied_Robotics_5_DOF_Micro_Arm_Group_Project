@@ -1,0 +1,14 @@
+pinion m1 z20: pitch R 10.00 mm, tip R 11.00 mm
+opening 1.0 .. 25.43 mm over 140 deg (0.175 mm/deg); v3: 1.0 .. 20.55 mm (0.140 mm/deg)
+grip force at SG90 stall (1.8 kgf.cm): 17.7 N (v3: 22.1 N)
+wrote GripperSpannerHead_v4.stl: 16.535 cm^3, watertight True, x -20.00..12.00 y -7.25..55.18 z 2.50..46.30
+wrote GripperSpannerSlider_v4.stl: 1.660 cm^3, watertight True, x -1.00..9.25 y -6.25..27.75 z 10.30..16.80
+wrote GripperSpannerPinion_v4.stl: 1.575 cm^3, watertight True, x -21.00..1.00 y 11.85..33.85 z 11.10..16.60
+Jaw: print the unchanged GripperSpannerJaw_v2.stl; in the assembly it sits 2.0 mm further in +x
+interference, closed .. full open (11 steps), mm^3: slider_head 0.0000, jaw_head 0.0000, slider_pinion 0.0000, pinion_head 0.0000, jaw_pinion 0.0000
+full open: slider front y 52.18, end wall y 53.18 -> stops 1.00 mm (5.7 deg of servo) past full open
+slider pushed 0.2 mm past the stop: overlap 9.771 mm^3 (>0 = stopped by the end wall)
+at the stop the rack's back end is 3.67 mm past the mesh point (tooth pitch 3.14 mm)
+slider slid in from the -y end (50 mm path, alone in the head): 0.0000 mm^3
+slider lifted 0.3 mm: min overlap with head 2.040 mm^3 (>0 = held by dovetail/slot roof)
+slider moved 1.5 mm toward the pinion: min overlap 12.824 mm^3 (>0 = fin blocks it)

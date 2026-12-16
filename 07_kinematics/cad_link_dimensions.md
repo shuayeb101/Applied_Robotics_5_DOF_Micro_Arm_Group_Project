@@ -1,7 +1,7 @@
 # Link dimensions from the CAD assembly: design D6 (spanner gripper)
 
-**Source:** `03_cad/D6/assembly/D6_assembly_straight.stl`, built by `03_cad/D6/assembly/build_assembly.py`. D6 is the design the group is building: spanner gripper v2 + swing counterweight + wide base (`03_cad/spanner_build/` on the design branch).
-**Status:** CAD nominal values. They agree with the group's design model (`03_cad/D6/sim_model/arm_model.py`: shoulder axis 46.6 mm, spanner TCP 39.3 mm in front of the FrontPlate). Confirm them with callipers on the built arm; measured values go in `link_measurements.md`, table 2.
+**Source:** `current_build/assembly/D6_assembly_straight.stl`, built by `current_build/assembly/build_assembly.py`. D6 is the design the group is building: spanner gripper v2 + swing counterweight + wide base (`03_cad/spanner_build/` on the design branch).
+**Status:** CAD nominal values. They agree with the group's design model (`current_build/sim_model/arm_model.py`: shoulder axis 46.6 mm, spanner TCP 39.3 mm in front of the FrontPlate). Confirm them with callipers on the built arm; measured values go in `link_measurements.md`, table 2.
 
 ![Link lengths from the D6 CAD assembly](link_lengths_cad.png)
 
@@ -33,7 +33,7 @@ Frame and symbols follow `link_measurements.md`: O = shoulder axis (Arm One, ch 
 
 ## How the assembly was put together
 
-1. **Chain:** Foot_v2_wide → base SG90 → Swing_v3_counterweight_hornlock (same height as v2) → ArmSpring → Arm → ArmFront → FrontPlate → gripper SG90 → spanner head, slider, jaw and pinion v3.
+1. **Chain:** Foot_v2_wide + SwingTrack_v2_twistlock → base SG90 → Swing_v4_counterweight_twistlock (same height as v2) → ArmSpring → Arm → ArmFront → FrontPlate → gripper SG90 → spanner Head v4, Slider v4, Jaw v2 and Pinion v4 (gripper v4, 16 Dec 2026; the link lengths and TCP are the same as with v3).
 2. **Forks and shafts:** every link has a fork at its own (x=0, z=8). The fork pivots on the output shaft of the servo in the previous part. Each shaft is 5.5 mm from the midpoint of its two ear holes, which is the SG90 shaft offset.
 3. **Servo seating:** the SG90 tab seat (15.9 mm above the case bottom) and the boss top (26.7 mm) fit every cradle. In the Arm cradle, the tab seat at y=4.7 puts the boss top at y=15.5, the inner face of the next fork.
 4. **Gripper:** the FrontPlate sits on the ArmFront face (x 43.3–45.3). The gripper servo passes through its window, with its tabs on the plate's front face. The spanner v2 STLs are drawn in that plate frame, so they are placed with the same transform as in `arm_model.py`.

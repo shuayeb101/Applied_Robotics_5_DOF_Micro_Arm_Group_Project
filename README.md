@@ -15,6 +15,10 @@ Group case study for **CT6056 Applied Robotics** (London Metropolitan University
 | | | Kinematics, calibration and safety |
 | | | Host interface, motion and gripper |
 
+## The current build
+
+**[`current_build/`](current_build/README.md) is the arm we are building: design D6 (spanner gripper v4, counterweight swing with twist lock, wide base).** Print, check, simulate and make videos only from there. Everything else that is CAD is in [`old_data/`](old_data/README.md): history for the report, not the build.
+
 ## Repository structure
 
 | Folder | Contents | Gate |
@@ -22,7 +26,8 @@ Group case study for **CT6056 Applied Robotics** (London Metropolitan University
 | `00_baseline/` | Untouched supplied files: brief and starter code. **Never edit.** (The original STLs moved to `old_data/original_design/`.) | — |
 | `01_management/` | Team charter, Gantt, risk register, contribution matrix, meeting notes | G0 |
 | `02_requirements/` | Requirement list with IDs, system boundary, architecture diagram | G0 |
-| `03_cad/` | Flaw log and the **current design, D6** (`03_cad/D6/`): print STLs, checks, simulations, assembly | G1, G6 |
+| `current_build/` | **The current design, D6**: print STLs, print package, generators, checks, simulations, assembly, videos | G1, G6 |
+| `03_cad/` | Flaw log for printed parts (the design itself is in `current_build/`) | G1, G6 |
 | `04_hardware/` | Wiring plan, pin table, power tests, calibration table, assembly photos | G1, G2 |
 | `05_firmware/` | Arduino firmware, code-audit issue log, protocol spec | G3–G6 |
 | `06_host_gui/` | Python GUI (PyQt5 + pyserial) | G3 |
@@ -34,7 +39,7 @@ Group case study for **CT6056 Applied Robotics** (London Metropolitan University
 
 ## Working rules
 
-- **D6 (`03_cad/D6/`) is the design we build.** Print only from `03_cad/D6/stl/`. Anything in `old_data/` is history, not the build.
+- **D6 (`current_build/`) is the design we build.** Print only from `current_build/stl/`. Anything in `old_data/` is history, not the build.
 - Never edit `00_baseline/` or `old_data/original_design/`. Copy a file into its working folder first, and commit the unchanged copy before changing it, so every change shows in the history.
 - Commit small and often, with messages that say what changed and why (e.g. `firmware: reject out-of-range S commands instead of clamping`).
 - Changes that affect another subsystem (protocol, pin mapping, calibration values, frames) need agreement from that subsystem's owner. Note the agreement in the commit message or the PR.
