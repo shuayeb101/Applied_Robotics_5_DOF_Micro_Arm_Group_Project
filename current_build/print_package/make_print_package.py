@@ -75,7 +75,7 @@ def main():
         assert ext[0] <= 180.01 and ext[1] <= 180.01, f"{name} does not fit a 180 mm bed"
     lines = [
         "CT6056 5-DOF micro arm - print files for the confirmed design (D6)",
-        "Spanner gripper v2 + swing counterweight + wide base",
+        "Spanner gripper v4 + swing counterweight with twist lock + wide base",
         "=" * 70,
         "",
         f"{len(rows)} parts, print 1 of each. All files are in mm and already in print",
