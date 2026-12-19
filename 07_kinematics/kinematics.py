@@ -8,7 +8,7 @@ tool configuration must be held fixed, as described in link_measurements.md.
 
 This program never opens a serial port or commands a motor. It checks a
 simplified static two-link model only; no physical safety certification or
-swept-path/collision guarantee is implied. AI-assisted draft for team review.
+swept-path/collision guarantee is implied.
 
 Try: python kinematics.py 100 70 --demo
      python kinematics.py --help
