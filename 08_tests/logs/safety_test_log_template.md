@@ -32,5 +32,3 @@ Status: NOT RUN
 - Corrective action / retest reference:
 - P2/P3 reviewer:
 
-Do not fill in observations or mark PASS unless actually measured. Keep numerical
-and physical verification distinct. This template is AI-assisted and not an actual log.
