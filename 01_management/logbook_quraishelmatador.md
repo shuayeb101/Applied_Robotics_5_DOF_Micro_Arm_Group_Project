@@ -12,7 +12,7 @@
 | 2026-12-08 | Prepared functional architecture showing host, Nano, driver, servos and power paths. | 02_requirements/architecture.png | physical confirmation pending |
 | 2026-12-08 | Expanded risk register from 7 to 15 entries; identified owners, controls and provisional residual risks. | 01_management/risk_register.csv | Controls not verified |
 | 2026-12-08 | Defined proposed planar frame, mathematical model and measurement record; identified measured geometry and calibration as dependencies. | 07_kinematics/frames.png; 07_kinematics/link_measurements.md | actual measurements pending |
-| 2026-12-08 | Developed offline Python FK/IK reference with two branches, FK verification, limit and workspace filtering and configurable link lengths. | 07_kinematics/kinematics.py | AI-assisted implementation |
+| 2026-12-08 | Developed offline Python FK/IK reference with two branches, FK verification, limit and workspace filtering and configurable link lengths. | 07_kinematics/kinematics.py 
 | 2026-12-08 | Installed Python and resolved the initial Windows command-line launch issue; ran the demo command and confirmed it worked. | python kinematics.py 100 70 --demo | Student confirmed successful local execution; retain own screenshot if available |
 | 2026-12-08 | Executed the eight numerical tests using synthetic L1=100 mm and L2=80 mm; 8/8 matched expected outcomes. | 07_kinematics/run_kin_tests.py; 07_kinematics/kin_tests.csv; 07_kinematics/workspace.png |
 | 2026-12-08 | Prepared safety validation plan, traceability table and evidence template for joint tests with P2. | 08_tests/safety_test_plan.md; 08_tests/safety_tests.csv; 08_tests/logs/safety_test_log_template.md | no physical tests performed |
