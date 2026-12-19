@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary offline tests for CT6056 Part D; AI-assisted draft.
-
+"""
 Copy beside kinematics.py and run: python brief_validation.py
 No serial, PWM or motor output. Synthetic dimensions and limits only.
 """
