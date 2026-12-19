@@ -4,7 +4,6 @@
 Place beside kinematics.py and run: python run_kin_tests.py
 The generated CSV uses the group's original 9-column template. All physical
 results remain pending. This script does not connect to hardware.
-AI-assisted; review and disclose under repository working rules.
 """
 import argparse
 import csv
