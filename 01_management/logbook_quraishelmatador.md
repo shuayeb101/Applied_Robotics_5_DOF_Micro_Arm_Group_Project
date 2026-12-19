@@ -47,4 +47,3 @@
 - Requested actual link dimensions from P1 and servo calibration data from P4.
 - Physical validation remains pending.
 - Evidence: brief_validation_pass.png and brief_validation_results.csv.
-- AI assistance was used to develop the validation script.
